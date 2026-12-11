@@ -173,9 +173,53 @@ theorem undistributed_violates_distribution : ¬ Distribution undistributedModel
   exact undistributed_tautology_unknown
     (And.left (dist (fun _ => True) (fun u => ¬ undistributedModel.K (fun _ => True) u) false hkF))
 
+/-! ## A restricted reading (in the spirit of Tennant's "Cartesian" restriction) -/
+
+/-- **P1′ · Cartesian knowability.** A restricted knowability principle: every truth
+*of a knowable kind* could be known. We render "of a knowable kind" semantically, as
+"known at some world of the model" (a stand-in for Tennant's condition that `Kp` be
+consistent). -/
+def CartesianKnowability (M : Frame) : Prop :=
+  ∀ (p : M.World → Prop) (w : M.World), (∃ u, M.K p u) → p w → ∃ v, M.Acc w v ∧ M.K p v
+
+/-- **The restriction excludes exactly the instance Fitch needs.** Given Factivity and
+Distribution, the Fitch sentence is never of a knowable kind. -/
+theorem fitch_sentence_not_cartesian (M : Frame) (fact : Factivity M)
+    (dist : Distribution M) (p : M.World → Prop) :
+    ¬ ∃ u, M.K (fun x => p x ∧ ¬ M.K p x) u :=
+  fun ⟨u, hu⟩ => fitch_sentence_unknowable M fact dist p u hu
+
+/-- Two worlds. At `true`, every truth is known; at `false`, nothing is. -/
+abbrev cartesianModel : Frame where
+  World := Bool
+  Acc := fun _ _ => True
+  K := fun p w => w = true ∧ p w
+
+/-- **Restrict knowability.** Cartesian knowability, Factivity, Distribution and
+non-omniscience all hold together; unrestricted Knowability fails. -/
+theorem model_cartesian :
+    CartesianKnowability cartesianModel ∧ Factivity cartesianModel ∧
+      Distribution cartesianModel ∧ NonOmniscience cartesianModel ∧
+      ¬ Knowability cartesianModel := by
+  have fact : Factivity cartesianModel := by
+    intro p w hk
+    exact And.right hk
+  have dist : Distribution cartesianModel := by
+    intro p q w hk
+    exact ⟨⟨And.left hk, And.left (And.right hk)⟩, ⟨And.left hk, And.right (And.right hk)⟩⟩
+  have nonomni : NonOmniscience cartesianModel := by
+    refine ⟨fun _ => True, false, trivial, ?_⟩
+    intro hk
+    exact (by decide : ¬ (false = true)) (And.left hk)
+  refine ⟨?_, fact, dist, nonomni, fun kp => paradox cartesianModel kp fact dist nonomni⟩
+  intro p w hu _
+  obtain ⟨u, hku⟩ := hu
+  exact ⟨u, trivial, hku⟩
+
 /-- Declarations reported on the site. -/
 def audited : List Lean.Name :=
-  [``Knowability, ``Factivity, ``Distribution, ``NonOmniscience,
+  [``Knowability, ``Factivity, ``Distribution, ``NonOmniscience, ``CartesianKnowability,
+   ``fitch_sentence_not_cartesian, ``model_cartesian,
    ``fitch_sentence_unknowable, ``no_unknown_truths, ``paradox, ``every_truth_known,
    ``model_without_nonomniscience, ``model_without_knowability,
    ``model_without_factivity, ``model_without_distribution,
