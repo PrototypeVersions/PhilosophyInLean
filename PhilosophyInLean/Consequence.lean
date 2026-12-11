@@ -81,6 +81,17 @@ theorem joint_route (S : Setup) (closure : Closure S) (joint : FixedPastAndLaws 
     (det : Determinism S) : S.N S.P :=
   closure (fun w => S.P0 w ∧ S.L w) S.P (fun w h => det w (And.left h) (And.right h)) joint
 
+/-- **Another route:** α and β with the joint premise (no separate fixity premises). -/
+theorem joint_beta_route (S : Setup) (alpha : RuleAlpha S) (beta : RuleBeta S)
+    (joint : FixedPastAndLaws S) (det : Determinism S) : S.N S.P :=
+  beta (fun w => S.P0 w ∧ S.L w) S.P joint
+    (alpha (fun w => (S.P0 w ∧ S.L w) → S.P w) (fun w h => det w (And.left h) (And.right h)))
+
+/-- **Another route:** closure and β, with the separate fixity premises (no α). -/
+theorem closure_beta_route (S : Setup) (beta : RuleBeta S) (closure : Closure S)
+    (past : FixedPast S) (laws : FixedLaws S) (det : Determinism S) : S.N S.P :=
+  beta S.L S.P laws (closure S.P0 (fun w => S.L w → S.P w) (fun w h0 hl => det w h0 hl) past)
+
 /-! ## Choice semantics, for countermodels -/
 
 /-- An agent's options, each with the set of worlds it might lead to. -/
@@ -344,7 +355,8 @@ theorem model_without_alpha :
 def audited : List Lean.Name :=
   [``RuleAlpha, ``RuleBeta, ``FixedPast, ``FixedLaws, ``Determinism, ``FixedPastAndLaws,
    ``Closure, ``ChoiceAboutP,
-   ``consequence_argument, ``agglomeration, ``joint_route,
+   ``consequence_argument, ``agglomeration, ``joint_route, ``joint_beta_route,
+   ``closure_beta_route,
    ``model_split, ``model_indeterministic, ``model_miracle, ``model_other_past,
    ``model_without_alpha]
 

@@ -1,0 +1,36 @@
+name: Settle an open case
+description: Send a derivation or a countermodel for a premise combination the lab marks as open (or for any claim on the site).
+title: "Proof or countermodel: "
+labels: ["open-case"]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      description: Which argument? (e.g. fitch, consequence)
+    validations:
+      required: true
+  - type: input
+    id: premises
+    attributes:
+      label: Premise combination
+      description: Which premises are on? Pasting the lab's share link is easiest.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Your derivation or countermodel
+      description: Prose is fine. For a model, say what the worlds are and why each premise holds.
+    validations:
+      required: true
+  - type: textarea
+    id: lean
+    attributes:
+      label: Lean (optional)
+      render: lean
+  - type: input
+    id: credit
+    attributes:
+      label: Credit
+      description: Your name and affiliation as you'd like them to appear, or "anonymous".

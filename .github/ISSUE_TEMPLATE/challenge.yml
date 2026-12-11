@@ -1,0 +1,40 @@
+name: Challenge a step
+description: Object to a premise, an inference, a countermodel, or a translation choice in an entry. No Lean needed.
+title: "Challenge: "
+labels: ["challenge"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The most valuable contribution to an entry is often a precise objection. Challenges stay attached to the entry; a strong one can become a correction or a rival formalization, credited to you.
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      description: Which argument? (e.g. fitch, consequence)
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: What you are challenging
+      description: A premise, a step, a countermodel, or a translation choice.
+    validations:
+      required: true
+  - type: textarea
+    id: objection
+    attributes:
+      label: Your objection
+      description: What is wrong, and why? A counterexample, a passage from the source, or a better reading is ideal.
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: Proposed alternative (optional)
+      description: How should it be stated or formalized instead? Prose is fine.
+  - type: input
+    id: credit
+    attributes:
+      label: Credit
+      description: Your name and affiliation as you'd like them to appear, or "anonymous".

@@ -1,0 +1,79 @@
+{
+  "id": "consequence",
+  "order": 2,
+  "title": "The Consequence Argument",
+  "kicker": "Free will · Metaphysics · Modal logic",
+  "dek": "If determinism is true, nobody has a choice about anything.",
+  "card_finding": "The argument is valid, but it depends on Rule β. Lean checks a countermodel to β, and a β-free route that needs a stronger premise.",
+  "lean_file": "PhilosophyInLean/Consequence.lean",
+  "prediction": {
+    "question": "Suppose determinism is true: the remote past and the laws of nature fix everything that happens. Could you still have had a choice about whether you raised your hand at noon today?",
+    "options": [
+      {"label": "Yes, determinism leaves room for choice", "response": "Then you are a compatibilist, and you will have to reject something below. The lab shows exactly which premises your view lets you deny, each with a model that Lean has checked."},
+      {"label": "No, if it was fixed, I had no choice", "response": "Then you will find the argument congenial. The question is whether its central inference rule is valid. A well-known 1996 countermodel says it isn’t. The lab shows what survives that countermodel and what replaces the rule."},
+      {"label": "Not sure", "response": "Good: the argument is about as tight as philosophy gets. Read it, then switch premises off in the lab to find the one you’d give up."}
+    ]
+  },
+  "intro": [
+    "Peter van Inwagen’s Consequence Argument (1983) is the most influential argument that free will is incompatible with determinism. Its starting points are hard to deny: nobody has any choice about the remote past, or about the laws of nature. If determinism is true, our acts are consequences of those two things, so, the argument concludes, nobody has a choice about our acts either.",
+    "The formal version uses an operator N. ‘Np’ means: p is true, and nobody has, or ever had, any choice about whether p. Let P₀ describe the world in the remote past, L be the laws of nature, and P be any truth, such as ‘I did not raise my hand at noon’."
+  ],
+  "premises": [
+    {"id": "alpha", "label": "α", "name": "Rule α", "text": "Nobody has a choice about what is necessarily true.", "formal": "□p ⊢ Np", "lean": "PhilosophyInLean.Consequence.RuleAlpha"},
+    {"id": "beta", "label": "β", "name": "Rule β", "text": "If nobody has a choice about p, and nobody has a choice about whether p leads to q, then nobody has a choice about q.", "formal": "Np, N(p → q) ⊢ Nq", "lean": "PhilosophyInLean.Consequence.RuleBeta"},
+    {"id": "past", "label": "1", "name": "Fixed past", "text": "Nobody has a choice about the remote past.", "formal": "NP₀", "lean": "PhilosophyInLean.Consequence.FixedPast"},
+    {"id": "laws", "label": "2", "name": "Fixed laws", "text": "Nobody has a choice about the laws of nature.", "formal": "NL", "lean": "PhilosophyInLean.Consequence.FixedLaws"},
+    {"id": "det", "label": "3", "name": "Determinism", "text": "The remote past and the laws together entail every truth, including P.", "formal": "□((P₀ ∧ L) → P)", "lean": "PhilosophyInLean.Consequence.Determinism"},
+    {"id": "joint", "label": "1+2", "name": "Fixed past-and-laws", "group": "alternative", "text": "Nobody has a choice about the past and the laws taken together.", "formal": "N(P₀ ∧ L)", "lean": "PhilosophyInLean.Consequence.FixedPastAndLaws"},
+    {"id": "closure", "label": "C", "name": "Closure", "group": "alternative", "text": "Nobody has a choice about what is entailed by something nobody has a choice about.", "formal": "□(p → q), Np ⊢ Nq", "lean": "PhilosophyInLean.Consequence.Closure"}
+  ],
+  "premise_note": "Van Inwagen’s argument uses the first five premises. The last two are alternatives, which come into play once Rule β is in doubt.",
+  "conclusion": {"text": "Nobody has, or ever had, any choice about P.", "formal": "NP"},
+  "steps": [
+    {"text": "Necessarily, if the past is P₀ and the laws are L, then P.", "uses": ["det"]},
+    {"text": "Rearranged: necessarily, P₀ → (L → P).", "uses": []},
+    {"text": "By Rule α: nobody has a choice about whether P₀ → (L → P).", "uses": ["alpha"]},
+    {"text": "Nobody has a choice about P₀. So by Rule β, nobody has a choice about whether L → P.", "uses": ["past", "beta"]},
+    {"text": "Nobody has a choice about L. So by Rule β again, nobody has a choice about P.", "uses": ["laws", "beta"], "lean": "PhilosophyInLean.Consequence.consequence_argument"}
+  ],
+  "lab": {
+    "question": "With only the premises you leave switched on, could you still have had a choice about P?",
+    "default_on": ["alpha", "beta", "past", "laws", "det"],
+    "target": "PhilosophyInLean.Consequence.ChoiceAboutP",
+    "target_label": "you had a choice about P",
+    "entailing": ["classic", "joint", "joint_beta", "closure_beta"],
+    "labels": {
+      "entailed": "No. These premises entail that nobody has a choice about P.",
+      "possible": "Yes, consistently. Lean has checked a model of it.",
+      "open": "Open. Lean has neither a derivation nor a countermodel for this combination."
+    }
+  },
+  "claims": [
+    {"id": "classic", "lean": "PhilosophyInLean.Consequence.consequence_argument", "headline": "The argument is valid as stated.", "text": "Lean checks van Inwagen’s derivation line by line. It uses all five of his premises, and no classical logic.", "uses": ["alpha", "beta", "past", "laws", "det"], "classical": false},
+    {"id": "agg", "lean": "PhilosophyInLean.Consequence.agglomeration", "headline": "α and β together imply Agglomeration.", "text": "From Np and Nq you may infer N(p ∧ q). This is McKay and Johnson’s (1996) observation, and Agglomeration is where they located the trouble: someone can have no choice about each of two things while still having a choice about the pair.", "uses": ["alpha", "beta"], "classical": false},
+    {"id": "joint", "lean": "PhilosophyInLean.Consequence.joint_route", "headline": "A route that avoids β moves the burden into a stronger premise.", "text": "If nobody has a choice about the past and the laws taken together, closure under entailment delivers the conclusion without β. The cost is the joint premise itself, which is exactly what the β-countermodel denies.", "uses": ["closure", "joint", "det"], "classical": false},
+    {"id": "joint_beta", "lean": "PhilosophyInLean.Consequence.joint_beta_route", "headline": "α and β with the joint premise also suffice.", "text": "", "uses": ["alpha", "beta", "joint", "det"], "classical": false, "minor": true},
+    {"id": "closure_beta", "lean": "PhilosophyInLean.Consequence.closure_beta_route", "headline": "β and closure with the separate fixity premises also suffice.", "text": "", "uses": ["beta", "closure", "past", "laws", "det"], "classical": false, "minor": true}
+  ],
+  "models": [
+    {"id": "split", "lean": "PhilosophyInLean.Consequence.model_split", "title": "Two ways things could go", "drops": "beta", "text": "The agent can refrain, and everything goes as it actually does. Or the agent can act, and then either a law is broken or the past was different, but the agent can’t control which. Since no option guarantees a different past, the agent has no choice about the past, and likewise none about the laws. Yet by acting, the agent can guarantee that P is false. Lean checks that α, both fixity premises, determinism and closure all hold here, and that β and the joint premise fail. The structure is the same as McKay and Johnson’s coin-toss counterexample.", "satisfies": ["alpha", "past", "laws", "det", "closure"], "violates": ["beta", "joint"], "target": true},
+    {"id": "indeterministic", "lean": "PhilosophyInLean.Consequence.model_indeterministic", "title": "An undetermined world", "drops": "det", "text": "Same past, same laws, two possible futures, and the agent picks between them. Every rule and every fixity premise holds; only determinism fails.", "satisfies": ["alpha", "beta", "past", "laws", "joint", "closure"], "violates": ["det"], "target": true},
+    {"id": "miracle", "lean": "PhilosophyInLean.Consequence.model_miracle", "title": "Local-miracle compatibilism", "drops": "laws", "text": "Had the agent acted otherwise, a law of nature would have been broken. This is the shape of David Lewis’s compatibilism: we are able to do things such that, had we done them, a law would have been broken.", "satisfies": ["alpha", "beta", "past", "det", "closure"], "violates": ["laws", "joint"], "target": true},
+    {"id": "otherpast", "lean": "PhilosophyInLean.Consequence.model_other_past", "title": "Different-past compatibilism", "drops": "past", "text": "Had the agent acted otherwise, the remote past would have been different. Some compatibilists accept counterfactuals of exactly this kind.", "satisfies": ["alpha", "beta", "laws", "det", "closure"], "violates": ["past", "joint"], "target": true},
+    {"id": "pastonly", "lean": "PhilosophyInLean.Consequence.model_without_alpha", "title": "An artificial model where α fails", "drops": "alpha", "text": "Here N holds of exactly one proposition. β holds trivially, both fixity premises and determinism hold, but N fails for necessary truths. Nobody defends this model; it shows only that α does real work in the argument.", "satisfies": ["beta", "past", "laws", "det"], "violates": ["alpha"], "target": true}
+  ],
+  "choices": [
+    {"id": "ensure", "title": "‘A choice about p’ means ‘can ensure that p is false’", "text": "In the countermodels, an agent has a choice about p if one of their options guarantees that p is false. McKay and Johnson’s counterexample works on this reading. On other readings, β can come out valid. Merlussi (2022) argues that the counterexample depends on the reading chosen and on rejecting conditional excluded middle. A rival reading would be a rival formalization of the models, not of the derivation."},
+    {"id": "primitive", "title": "The derivation treats N as primitive", "text": "As in van Inwagen, the main proof treats N as an unanalysed operator obeying α and β. The choice semantics is used only to build countermodels, so the validity result holds on every reading of N."},
+    {"id": "one_agent", "title": "One agent, one choice", "text": "In the models, ‘nobody has a choice’ is represented by a single agent’s options at a single time."},
+    {"id": "det_entail", "title": "Determinism as entailment", "text": "Determinism is stated as: at every world, if P₀ and L hold, then so does P. The argument needs nothing more."}
+  ],
+  "sources": [
+    {"text": "van Inwagen, P. (1983). *An Essay on Free Will*. Oxford: Clarendon Press."},
+    {"text": "McKay, T. J. and Johnson, D. (1996). “A Reconsideration of an Argument against Compatibilism.” *Philosophical Topics* 24(2): 113–122."},
+    {"text": "Merlussi, P. (2022). “Revisiting McKay and Johnson’s Counterexample to (β).” *Philosophical Explorations* 25(2): 189–203."},
+    {"text": "Lewis, D. (1981). “Are We Free to Break the Laws?” *Theoria* 47(3): 113–121."},
+    {"text": "Vihvelin, K. “Arguments for Incompatibilism.” *Stanford Encyclopedia of Philosophy*.", "url": "https://plato.stanford.edu/entries/incompatibilism-arguments/"}
+  ],
+  "review": {"status": "pending"}
+}

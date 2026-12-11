@@ -1,0 +1,36 @@
+name: Propose an argument
+description: Suggest a philosophical argument to formalize. Prose is all we need.
+title: "Proposal: "
+labels: ["proposal"]
+body:
+  - type: input
+    id: argument
+    attributes:
+      label: The argument
+      description: Its usual name, e.g. "Grim's Cantorian argument against omniscience".
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Where it is stated (author, work, pages). Mark it "original" if it's your own.
+    validations:
+      required: true
+  - type: textarea
+    id: premises
+    attributes:
+      label: Premises and conclusion
+      description: Numbered premises and the conclusion, as precisely as you can.
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: The step worth testing
+      description: Which inference or premise is most contested, and what would be interesting to learn about it?
+  - type: input
+    id: credit
+    attributes:
+      label: Credit
+      description: Your name and affiliation as you'd like them to appear, or "anonymous".

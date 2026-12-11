@@ -1,0 +1,44 @@
+# Philosophy in Lean
+
+**Famous philosophical arguments, taken apart and checked by machine.**
+
+Site: https://prototypeversions.github.io/PhilosophyInLean/
+
+Each entry states a classic argument in plain English, formalizes it in the [Lean 4](https://lean-lang.org/) proof assistant, and lets readers switch premises off to see what survives. Every claim on the site that something follows, or doesn't, is backed by a proof or a countermodel that Lean has checked.
+
+For each entry the site reports:
+
+* whether the conclusion follows (Lean checks every step);
+* **which premises each proof actually uses**, read from the proof term;
+* **whether a proof uses classical logic**, from Lean's own axiom report;
+* a **countermodel** for each premise, showing it is needed;
+* every **translation choice** the formalization had to make, each open to challenge.
+
+## Entries
+
+| Entry | Lean | Page |
+|---|---|---|
+| Fitch's paradox of knowability | [`Fitch.lean`](PhilosophyInLean/Fitch.lean) | [`content/fitch.json`](content/fitch.json) |
+| Van Inwagen's Consequence Argument | [`Consequence.lean`](PhilosophyInLean/Consequence.lean) | [`content/consequence.json`](content/consequence.json) |
+
+## How the build keeps the prose honest
+
+```
+PhilosophyInLean/*.lean  --lake build-->  checked proofs
+        |
+        +--scripts/ExportAudit.lean-->  site/data/audit.json   (premises used, axioms, model facts)
+                                              |
+content/*.json  --scripts/build_site.py --strict-->  _site/   (fails if prose ≠ Lean)
+```
+
+CI (`.github/workflows/site.yml`) runs all three steps on every push and pull request, and deploys `_site/` to GitHub Pages from `main`.
+
+## Contributing
+
+Challenges, proposals and countermodels are welcome, and none of them need Lean. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Credits and licence
+
+Edited by [Blake A. Myers](https://sites.google.com/view/blake-a-myers/home). Formalizations are drafted with AI assistance (Claude, Anthropic), checked by Lean, and reviewed for fidelity by people; each entry records its review status.
+
+Code is MIT-licensed (see `LICENSE`); the text of the entries is CC BY 4.0.
