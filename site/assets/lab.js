@@ -86,6 +86,26 @@
     box.append(t);
   }
 
+  // Named positions ("readings"): presets that switch on a known set of premises.
+  const presetBox = document.querySelector(".lab-presets");
+  const presetBtns = [];
+  const presetNote = h("p", { class: "preset-note" });
+  if (presetBox && (lab.presets || []).length) {
+    presetBox.append(h("span", { class: "meta-label" }, "Try a known position"));
+    for (const pr of lab.presets) {
+      const b = h("button", { class: "preset", type: "button", "aria-pressed": "false" }, pr.label);
+      b.addEventListener("click", () => {
+        active = new Set(pr.on);
+        writeHash();
+        render();
+      });
+      presetBtns.push([b, pr]);
+      presetBox.append(b);
+    }
+    presetBox.append(presetNote);
+  }
+  const sameSet = (xs) => xs.length === active.size && xs.every((x) => active.has(x));
+
   const subset = (xs) => xs.every((x) => active.has(x));
 
   const verdict = () => {
@@ -104,6 +124,13 @@
 
   const render = () => {
     for (const id of ids) toggles[id].setAttribute("aria-pressed", String(active.has(id)));
+    let current = null;
+    for (const [b, pr] of presetBtns) {
+      const on = sameSet(pr.on);
+      b.setAttribute("aria-pressed", String(on));
+      if (on) current = pr;
+    }
+    presetNote.textContent = current ? current.note : "";
     const v = verdict();
     out.className = `lab-result is-${v.kind}`;
     const kids = [h("p", { class: `verdict verdict-${v.kind}` }, lab.labels[v.kind])];

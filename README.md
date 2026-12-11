@@ -12,7 +12,8 @@ For each entry the site reports:
 * **which premises each proof actually uses**, read from the proof term;
 * **whether a proof uses classical logic**, from Lean's own axiom report;
 * a **countermodel** for each premise, showing it is needed;
-* every **translation choice** the formalization had to make, each open to challenge.
+* every **translation choice** the formalization had to make, each open to challenge;
+* named **readings** (known positions) to try in the lab, and a **Your commitments** page that checks a reader's views against every Lean result on the site.
 
 ## Entries
 
@@ -32,6 +33,10 @@ content/*.json  --scripts/build_site.py --strict-->  _site/   (fails if prose â‰
 ```
 
 CI (`.github/workflows/site.yml`) runs all three steps on every push and pull request, and deploys `_site/` to GitHub Pages from `main`.
+
+## For AI assistants and new collaborators
+
+Start with [AGENTS.md](AGENTS.md), then [docs/ROADMAP.md](docs/ROADMAP.md), [docs/DECISIONS.md](docs/DECISIONS.md) and the latest entry in [docs/LOG.md](docs/LOG.md).
 
 ## Contributing
 

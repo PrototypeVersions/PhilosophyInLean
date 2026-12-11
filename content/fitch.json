@@ -9,9 +9,18 @@
   "prediction": {
     "question": "Could every truth be knowable, even though some truths are never actually known?",
     "options": [
-      {"label": "Yes, obviously", "response": "Most people answer yes. The argument below says that answer is inconsistent, given two modest principles about knowledge. Read it with one question in mind: which premise would you give up?"},
-      {"label": "No, something has to give", "response": "Then you already sense the paradox. The open question is which premise should go, and what giving it up costs. The lab below lets you try each option."},
-      {"label": "Not sure", "response": "That’s the right attitude. The argument is short, and every step has been checked by machine. Read it, then use the lab to see which premise you would give up."}
+      {
+        "label": "Yes, obviously",
+        "response": "Most people answer yes. The argument below says that answer is inconsistent, given two modest principles about knowledge. Read it with one question in mind: which premise would you give up?"
+      },
+      {
+        "label": "No, something has to give",
+        "response": "Then you already sense the paradox. The open question is which premise should go, and what giving it up costs. The lab below lets you try each option."
+      },
+      {
+        "label": "Not sure",
+        "response": "That’s the right attitude. The argument is short, and every step has been checked by machine. Read it, then use the lab to see which premise you would give up."
+      }
     ]
   },
   "intro": [
@@ -19,55 +28,333 @@
     "The argument needs only two further assumptions about knowledge, both of which almost everyone accepts."
   ],
   "premises": [
-    {"id": "kp", "label": "P1", "name": "Knowability", "text": "Every truth could be known.", "formal": "p → ◇Kp", "lean": "PhilosophyInLean.Fitch.Knowability"},
-    {"id": "fact", "label": "P2", "name": "Factivity", "text": "Only truths are known: whatever is known is true.", "formal": "Kp → p", "lean": "PhilosophyInLean.Fitch.Factivity"},
-    {"id": "dist", "label": "P3", "name": "Distribution", "text": "Whoever knows a conjunction knows each of its parts.", "formal": "K(p ∧ q) → Kp ∧ Kq", "lean": "PhilosophyInLean.Fitch.Distribution"},
-    {"id": "nonomni", "label": "P4", "name": "Non-omniscience", "text": "Some truth is never known.", "formal": "∃p (p ∧ ¬Kp)", "lean": "PhilosophyInLean.Fitch.NonOmniscience"}
+    {
+      "id": "kp",
+      "label": "P1",
+      "name": "Knowability",
+      "text": "Every truth could be known.",
+      "formal": "p → ◇Kp",
+      "lean": "PhilosophyInLean.Fitch.Knowability",
+      "thesis": "knowability"
+    },
+    {
+      "id": "fact",
+      "label": "P2",
+      "name": "Factivity",
+      "text": "Only truths are known: whatever is known is true.",
+      "formal": "Kp → p",
+      "lean": "PhilosophyInLean.Fitch.Factivity",
+      "thesis": "factivity"
+    },
+    {
+      "id": "dist",
+      "label": "P3",
+      "name": "Distribution",
+      "text": "Whoever knows a conjunction knows each of its parts.",
+      "formal": "K(p ∧ q) → Kp ∧ Kq",
+      "lean": "PhilosophyInLean.Fitch.Distribution",
+      "thesis": "distribution"
+    },
+    {
+      "id": "nonomni",
+      "label": "P4",
+      "name": "Non-omniscience",
+      "text": "Some truth is never known.",
+      "formal": "∃p (p ∧ ¬Kp)",
+      "lean": "PhilosophyInLean.Fitch.NonOmniscience",
+      "thesis": "non-omniscience"
+    },
+    {
+      "id": "kpc",
+      "label": "P1′",
+      "name": "Restricted knowability",
+      "group": "alternative",
+      "thesis": "cartesian-knowability",
+      "text": "Every truth *of a knowable kind* could be known: if a proposition can be known at all, then wherever it is true it could be known.",
+      "formal": "(∃u Kp@u) → (p → ◇Kp)",
+      "lean": "PhilosophyInLean.Fitch.CartesianKnowability"
+    }
   ],
-  "conclusion": {"text": "Contradiction. The four premises cannot all be true. (Dropping P4: every truth is known.)", "formal": "⊥"},
+  "conclusion": {
+    "text": "Contradiction. The four premises cannot all be true. (Dropping P4: every truth is known.)",
+    "formal": "⊥"
+  },
   "steps": [
-    {"text": "Take a truth that nobody knows. Call it *p*.", "uses": ["nonomni"]},
-    {"text": "Then this is also true: *p, and nobody knows that p*. Call it the **Fitch sentence**.", "uses": []},
-    {"text": "The Fitch sentence is true, so it could be known: at some possible world, someone knows that *p and nobody knows that p*.", "uses": ["kp"]},
-    {"text": "Knowing a conjunction means knowing its parts. So at that world they know *p*, and they know that *nobody knows p*.", "uses": ["dist"]},
-    {"text": "Knowledge is factive, so what they know is true: at that world nobody knows *p*. But they know *p*. So the Fitch sentence can never be known.", "uses": ["fact"], "lean": "PhilosophyInLean.Fitch.fitch_sentence_unknowable"},
-    {"text": "That contradicts step 3. The four premises are inconsistent.", "uses": [], "lean": "PhilosophyInLean.Fitch.paradox"}
+    {
+      "text": "Take a truth that nobody knows. Call it *p*.",
+      "uses": [
+        "nonomni"
+      ]
+    },
+    {
+      "text": "Then this is also true: *p, and nobody knows that p*. Call it the **Fitch sentence**.",
+      "uses": []
+    },
+    {
+      "text": "The Fitch sentence is true, so it could be known: at some possible world, someone knows that *p and nobody knows that p*.",
+      "uses": [
+        "kp"
+      ]
+    },
+    {
+      "text": "Knowing a conjunction means knowing its parts. So at that world they know *p*, and they know that *nobody knows p*.",
+      "uses": [
+        "dist"
+      ]
+    },
+    {
+      "text": "Knowledge is factive, so what they know is true: at that world nobody knows *p*. But they know *p*. So the Fitch sentence can never be known.",
+      "uses": [
+        "fact"
+      ],
+      "lean": "PhilosophyInLean.Fitch.fitch_sentence_unknowable"
+    },
+    {
+      "text": "That contradicts step 3. The four premises are inconsistent.",
+      "uses": [],
+      "lean": "PhilosophyInLean.Fitch.paradox"
+    }
   ],
   "lab": {
     "question": "Can all the premises you leave switched on be true together?",
-    "default_on": ["kp", "fact", "dist", "nonomni"],
+    "default_on": [
+      "kp",
+      "fact",
+      "dist",
+      "nonomni"
+    ],
     "target": null,
-    "entailing": ["paradox"],
+    "entailing": [
+      "paradox"
+    ],
     "labels": {
       "entailed": "No. These premises are inconsistent.",
       "possible": "Yes. They can all be true together.",
       "open": "Open. No proof or countermodel yet."
-    }
+    },
+    "presets": [
+      {
+        "id": "fitch",
+        "label": "Fitch and Church",
+        "on": [
+          "kp",
+          "fact",
+          "dist",
+          "nonomni"
+        ],
+        "note": "The original argument. All four premises together are inconsistent."
+      },
+      {
+        "id": "tennant",
+        "label": "Restrict knowability (Tennant)",
+        "on": [
+          "kpc",
+          "fact",
+          "dist",
+          "nonomni"
+        ],
+        "note": "Replace P1 with a restricted principle that excludes the Fitch sentence."
+      },
+      {
+        "id": "omniscience",
+        "label": "Bite the bullet",
+        "on": [
+          "kp",
+          "fact",
+          "dist"
+        ],
+        "note": "Keep knowability and accept that no truth is unknown."
+      }
+    ]
   },
   "claims": [
-    {"id": "paradox", "lean": "PhilosophyInLean.Fitch.paradox", "headline": "The four premises are jointly inconsistent.", "text": "Lean checks every step of the derivation, and the audit confirms that the proof uses all four premises.", "uses": ["kp", "fact", "dist", "nonomni"], "classical": false},
-    {"id": "unknowable", "lean": "PhilosophyInLean.Fitch.fitch_sentence_unknowable", "headline": "Factivity and Distribution alone make the Fitch sentence unknowable.", "text": "Knowability and non-omniscience do no work in this step. Any knower whose knowledge is factive and distributes over conjunction cannot know a truth of the form ‘p, and nobody knows that p’.", "uses": ["fact", "dist"], "classical": false},
-    {"id": "no_unknown", "lean": "PhilosophyInLean.Fitch.no_unknown_truths", "headline": "Without P4, you still get: no truth is unknown.", "text": "Give up non-omniscience and the other three premises still yield a startling result: there is no truth that nobody knows.", "uses": ["kp", "fact", "dist"], "classical": false},
-    {"id": "all_known", "lean": "PhilosophyInLean.Fitch.every_truth_known", "headline": "‘Every truth is known’ is the one step that needs classical logic.", "text": "Getting from ‘no truth is unknown’ to ‘every truth is known’ is a double-negation step. Lean’s axiom report shows this is the only result on this page whose proof uses classical logic. That step is where the intuitionistic response to the paradox gets its grip (see Williamson 1982). The report shows that this proof uses classical logic, not that every proof must. The standard view in that literature is that no intuitionistic proof exists; formalizing that metatheorem is on our list.", "uses": ["kp", "fact", "dist"], "classical": true}
+    {
+      "id": "paradox",
+      "lean": "PhilosophyInLean.Fitch.paradox",
+      "headline": "The four premises are jointly inconsistent.",
+      "text": "Lean checks every step of the derivation, and the audit confirms that the proof uses all four premises.",
+      "uses": [
+        "kp",
+        "fact",
+        "dist",
+        "nonomni"
+      ],
+      "classical": false
+    },
+    {
+      "id": "unknowable",
+      "lean": "PhilosophyInLean.Fitch.fitch_sentence_unknowable",
+      "headline": "Factivity and Distribution alone make the Fitch sentence unknowable.",
+      "text": "Knowability and non-omniscience do no work in this step. Any knower whose knowledge is factive and distributes over conjunction cannot know a truth of the form ‘p, and nobody knows that p’.",
+      "uses": [
+        "fact",
+        "dist"
+      ],
+      "classical": false
+    },
+    {
+      "id": "not_cartesian",
+      "lean": "PhilosophyInLean.Fitch.fitch_sentence_not_cartesian",
+      "headline": "The restriction excludes exactly the instance Fitch’s proof needs.",
+      "text": "Given Factivity and Distribution, the Fitch sentence is not of a knowable kind, so restricted knowability never applies to it. Whether the restriction is principled, rather than tailored to avoid the paradox, is the philosophical question; Lean shows only that it does the job.",
+      "uses": [
+        "fact",
+        "dist"
+      ],
+      "classical": false
+    },
+    {
+      "id": "no_unknown",
+      "lean": "PhilosophyInLean.Fitch.no_unknown_truths",
+      "headline": "Without P4, you still get: no truth is unknown.",
+      "text": "Give up non-omniscience and the other three premises still yield a startling result: there is no truth that nobody knows.",
+      "uses": [
+        "kp",
+        "fact",
+        "dist"
+      ],
+      "classical": false
+    },
+    {
+      "id": "all_known",
+      "lean": "PhilosophyInLean.Fitch.every_truth_known",
+      "headline": "‘Every truth is known’ is the one step that needs classical logic.",
+      "text": "Getting from ‘no truth is unknown’ to ‘every truth is known’ is a double-negation step. Lean’s axiom report shows this is the only result on this page whose proof uses classical logic. That step is where the intuitionistic response to the paradox gets its grip (see Williamson 1982). The report shows that this proof uses classical logic, not that every proof must. The standard view in that literature is that no intuitionistic proof exists; formalizing that metatheorem is on our list.",
+      "uses": [
+        "kp",
+        "fact",
+        "dist"
+      ],
+      "classical": true
+    }
   ],
   "models": [
-    {"id": "omniscient", "lean": "PhilosophyInLean.Fitch.model_without_nonomniscience", "title": "A world where knowledge is truth", "drops": "nonomni", "text": "One world, in which everything true is known. Knowability, Factivity and Distribution all hold. So Knowability is consistent, but only with omniscience.", "satisfies": ["kp", "fact", "dist"], "violates": []},
-    {"id": "ignorant", "lean": "PhilosophyInLean.Fitch.model_without_knowability", "title": "A world where nothing is known", "drops": "kp", "text": "Nobody knows anything. Factivity and Distribution hold trivially, and there are unknown truths. Without Knowability, there is no contradiction.", "satisfies": ["fact", "dist", "nonomni"], "violates": []},
-    {"id": "unfactive", "lean": "PhilosophyInLean.Fitch.model_without_factivity", "title": "A world of confident error", "drops": "fact", "text": "Two worlds. At one, everything is ‘known’, falsehoods included; at the other, nothing is. Every truth is knowable, because it is ‘known’ at the first world. Distribution holds, and truths go unknown at the second world. If knowledge could be mistaken, there would be no paradox.", "satisfies": ["kp", "dist", "nonomni"], "violates": []},
-    {"id": "undistributed", "lean": "PhilosophyInLean.Fitch.model_without_distribution", "also": ["PhilosophyInLean.Fitch.undistributed_violates_distribution"], "title": "A knower who can’t take conjunctions apart", "drops": "dist", "text": "Two worlds. Every truth is known, except that the tautology goes unknown at one world. At that world the knower knows ‘the tautology holds and nobody knows it’ without knowing the tautology itself. Knowability and Factivity hold. Lean also checks that Distribution fails here, and that it fails exactly at the Fitch sentence.", "satisfies": ["kp", "fact", "nonomni"], "violates": ["dist"]}
+    {
+      "id": "omniscient",
+      "lean": "PhilosophyInLean.Fitch.model_without_nonomniscience",
+      "title": "A world where knowledge is truth",
+      "drops": "nonomni",
+      "text": "One world, in which everything true is known. Knowability, Factivity and Distribution all hold. So Knowability is consistent, but only with omniscience.",
+      "satisfies": [
+        "kp",
+        "fact",
+        "dist"
+      ],
+      "violates": []
+    },
+    {
+      "id": "ignorant",
+      "lean": "PhilosophyInLean.Fitch.model_without_knowability",
+      "title": "A world where nothing is known",
+      "drops": "kp",
+      "text": "Nobody knows anything. Factivity and Distribution hold trivially, and there are unknown truths. Without Knowability, there is no contradiction.",
+      "satisfies": [
+        "fact",
+        "dist",
+        "nonomni"
+      ],
+      "violates": []
+    },
+    {
+      "id": "unfactive",
+      "lean": "PhilosophyInLean.Fitch.model_without_factivity",
+      "title": "A world of confident error",
+      "drops": "fact",
+      "text": "Two worlds. At one, everything is ‘known’, falsehoods included; at the other, nothing is. Every truth is knowable, because it is ‘known’ at the first world. Distribution holds, and truths go unknown at the second world. If knowledge could be mistaken, there would be no paradox.",
+      "satisfies": [
+        "kp",
+        "dist",
+        "nonomni"
+      ],
+      "violates": []
+    },
+    {
+      "id": "undistributed",
+      "lean": "PhilosophyInLean.Fitch.model_without_distribution",
+      "also": [
+        "PhilosophyInLean.Fitch.undistributed_violates_distribution"
+      ],
+      "title": "A knower who can’t take conjunctions apart",
+      "drops": "dist",
+      "text": "Two worlds. Every truth is known, except that the tautology goes unknown at one world. At that world the knower knows ‘the tautology holds and nobody knows it’ without knowing the tautology itself. Knowability and Factivity hold. Lean also checks that Distribution fails here, and that it fails exactly at the Fitch sentence.",
+      "satisfies": [
+        "kp",
+        "fact",
+        "nonomni"
+      ],
+      "violates": [
+        "dist"
+      ]
+    },
+    {
+      "id": "cartesian",
+      "lean": "PhilosophyInLean.Fitch.model_cartesian",
+      "title": "Knowability restricted to knowable kinds",
+      "drops": "kp",
+      "text": "Two worlds. At one, every truth is known; at the other, nothing is. Every truth of a knowable kind is knowable, knowledge is factive and distributes, and some truths go unknown. Unrestricted knowability fails, exactly at the Fitch sentence. Restricting P1 removes the paradox.",
+      "satisfies": [
+        "kpc",
+        "fact",
+        "dist",
+        "nonomni"
+      ],
+      "violates": [
+        "kp"
+      ]
+    }
   ],
   "choices": [
-    {"id": "worlds", "title": "Propositions are sets of worlds", "text": "A proposition is represented by the set of worlds where it is true, so two propositions true at exactly the same worlds count as one. Fitch’s argument doesn’t need anything finer, but responses that appeal to more finely individuated contents can’t be stated in this model."},
-    {"id": "everywhere", "title": "The premises hold at every world", "text": "Each premise is assumed at every world, not just the actual one. This builds in the necessitation step the argument relies on: because ‘the Fitch sentence is unknown’ follows from Factivity and Distribution, it holds at every possible world."},
-    {"id": "diamond", "title": "‘Could be known’ means ‘known at some possible world’", "text": "This is the standard reading, ◇Kp. Several well-known responses target exactly this premise, either restricting it to certain truths or reading ‘knowable’ differently. Each would be a rival formalization of P1."},
-    {"id": "one_k", "title": "One knowledge operator", "text": "K means ‘known by someone at some time’. The model has no separate agents or times."},
-    {"id": "no_frame", "title": "No assumptions about possibility", "text": "The relation saying which worlds count as possible is left completely arbitrary, and Lean accepts the proof anyway. No S4 or S5 principles are needed."}
+    {
+      "id": "worlds",
+      "title": "Propositions are sets of worlds",
+      "text": "A proposition is represented by the set of worlds where it is true, so two propositions true at exactly the same worlds count as one. Fitch’s argument doesn’t need anything finer, but responses that appeal to more finely individuated contents can’t be stated in this model."
+    },
+    {
+      "id": "everywhere",
+      "title": "The premises hold at every world",
+      "text": "Each premise is assumed at every world, not just the actual one. This builds in the necessitation step the argument relies on: because ‘the Fitch sentence is unknown’ follows from Factivity and Distribution, it holds at every possible world."
+    },
+    {
+      "id": "diamond",
+      "title": "‘Could be known’ means ‘known at some possible world’",
+      "text": "This is the standard reading, ◇Kp. Several well-known responses target exactly this premise, either restricting it to certain truths or reading ‘knowable’ differently. Each would be a rival formalization of P1."
+    },
+    {
+      "id": "one_k",
+      "title": "One knowledge operator",
+      "text": "K means ‘known by someone at some time’. The model has no separate agents or times."
+    },
+    {
+      "id": "no_frame",
+      "title": "No assumptions about possibility",
+      "text": "The relation saying which worlds count as possible is left completely arbitrary, and Lean accepts the proof anyway. No S4 or S5 principles are needed."
+    },
+    {
+      "id": "cartesian",
+      "title": "‘Of a knowable kind’ is rendered semantically",
+      "text": "Tennant restricts knowability to truths p for which Kp is consistent, a condition about logic. Here it becomes ‘Kp holds at some world of the model’, which is a semantic stand-in. A faithful syntactic version would need a model of provability inside Lean; it is on the list."
+    }
   ],
   "sources": [
-    {"text": "Fitch, F. B. (1963). “A Logical Analysis of Some Value Concepts.” *Journal of Symbolic Logic* 28(2): 135–142."},
-    {"text": "Salerno, J. (ed.) (2009). *New Essays on the Knowability Paradox*. Oxford University Press. Includes Church’s 1945 referee reports."},
-    {"text": "Williamson, T. (1982). “Intuitionism Disproved?” *Analysis* 42(4): 203–207."},
-    {"text": "Brogaard, B. and Salerno, J. “Fitch’s Paradox of Knowability.” *Stanford Encyclopedia of Philosophy*.", "url": "https://plato.stanford.edu/entries/fitch-paradox/"}
+    {
+      "text": "Fitch, F. B. (1963). “A Logical Analysis of Some Value Concepts.” *Journal of Symbolic Logic* 28(2): 135–142."
+    },
+    {
+      "text": "Salerno, J. (ed.) (2009). *New Essays on the Knowability Paradox*. Oxford University Press. Includes Church’s 1945 referee reports."
+    },
+    {
+      "text": "Tennant, N. (1997). *The Taming of the True*. Oxford University Press."
+    },
+    {
+      "text": "Williamson, T. (1982). “Intuitionism Disproved?” *Analysis* 42(4): 203–207."
+    },
+    {
+      "text": "Brogaard, B. and Salerno, J. “Fitch’s Paradox of Knowability.” *Stanford Encyclopedia of Philosophy*.",
+      "url": "https://plato.stanford.edu/entries/fitch-paradox/"
+    }
   ],
-  "review": {"status": "pending"}
+  "review": {
+    "status": "pending"
+  },
+  "premise_note": "Fitch’s argument uses P1–P4. P1′ is a weaker replacement for P1, in the spirit of Neil Tennant’s restriction of knowability to ‘Cartesian’ truths."
 }

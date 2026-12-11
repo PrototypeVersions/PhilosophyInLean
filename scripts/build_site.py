@@ -26,6 +26,8 @@ ASSETS = ROOT / "site" / "assets"
 OUT = ROOT / "_site"
 
 REPO = "https://github.com/PrototypeVersions/PhilosophyInLean"
+RAW = "https://raw.githubusercontent.com/PrototypeVersions/PhilosophyInLean/main/"
+WEB_EDITOR = "https://live.lean-lang.org/#url="
 SITE_URL = "https://prototypeversions.github.io/PhilosophyInLean/"
 EDITOR = ("Blake A. Myers", "https://sites.google.com/view/blake-a-myers/home")
 YEAR = "2026"
@@ -140,8 +142,8 @@ def issue_link(template, title, **fields):
 
 def layout(title, body, *, depth, desc, active="", version=None):
     up = "../" * depth
-    nav = [("Arguments", f"{up}#entries", "args"), ("How it works", f"{up}how-it-works/", "how"),
-           ("Contribute", f"{up}contribute/", "contrib")]
+    nav = [("Arguments", f"{up}#entries", "args"), ("Your commitments", f"{up}commitments/", "commit"),
+           ("How it works", f"{up}how-it-works/", "how"), ("Contribute", f"{up}contribute/", "contrib")]
     nav_html = "".join(
         f'<a href="{h}"{" aria-current=\"page\"" if k == active else ""}>{t}</a>' for t, h, k in nav)
     checked = f"Checked with Lean {esc(version)}" if version else "Preview build: not checked by Lean"
@@ -188,6 +190,10 @@ def chips(ids, premises, cls=""):
             text = p["name"] if p["label"] in p["name"] else f'{p["label"]} {p["name"]}'
             out.append(f'<span class="chip {cls}" title="{esc(p["name"])}">{esc(text)}</span>')
     return "".join(out) or '<span class="chip chip-none">none</span>'
+
+
+def web_editor_url(entry):
+    return WEB_EDITOR + urllib.parse.quote(RAW + entry["lean_file"], safe="")
 
 
 def lean_link(entry, name):
@@ -289,7 +295,9 @@ def render_entry(entry, audit):
 
     lab_data = {
         "id": eid,
-        "premises": [{"id": p["id"], "label": p["label"], "name": p["name"], "group": p.get("group")} for p in prem],
+        "title": entry["title"],
+        "premises": [{"id": p["id"], "label": p["label"], "name": p["name"], "group": p.get("group"),
+                      "thesis": p.get("thesis")} for p in prem],
         "claims": [{"id": c["id"], "headline": c["headline"], "uses": c["uses"], "classical": c["classical"],
                     "minor": bool(c.get("minor")), "verified": c.get("verified", False)} for c in entry["claims"]],
         "models": [{"id": m["id"], "title": m["title"], "satisfies": m["satisfies"], "violates": m.get("violates", []),
@@ -300,6 +308,7 @@ def render_entry(entry, audit):
         "propose_url": issue_link("countermodel.yml", f"[{eid}] Proof or countermodel for a premise set", entry=eid),
     }
 
+    entry["_lab_data"] = lab_data
     body = f"""
 <main class="entry">
 <header class="entry-head wrap">
@@ -333,6 +342,7 @@ def render_entry(entry, audit):
     <p class="eyebrow">The lab</p>
     <h2>Switch premises off and see what survives</h2>
     <p class="lab-q">{md(entry["lab"]["question"])}</p>
+    <div class="lab-presets" aria-label="Known positions"></div>
     <div class="lab-grid">
       <div class="lab-premises" role="group" aria-label="Premises"></div>
       <div class="lab-result" aria-live="polite"></div>
@@ -367,6 +377,7 @@ def render_entry(entry, audit):
 <section class="wrap" id="lean">
   <h2>The Lean</h2>
   <p>The full source is <a href="{REPO}/blob/main/{entry["lean_file"]}">{esc(entry["lean_file"])}</a>. Lean’s kernel rechecks every proof whenever the site is rebuilt, and the build fails if any statement on this page disagrees with what Lean reports.</p>
+  <p><a class="btn" href="{web_editor_url(entry)}">Open the proofs in Lean’s web editor</a> <span class="muted-note">Runs in your browser. Nothing to install; change a premise and see what breaks.</span></p>
 </section>
 
 <section class="wrap" id="sources">
@@ -419,6 +430,15 @@ def render_home(entries, audit):
   <h2>The arguments</h2>
   <div class="cards">{"".join(cards)}</div>
   <p class="planned"><strong>In preparation:</strong> the Russell–Myhill paradox · Gödel’s ontological argument · Grim’s Cantorian argument against omniscience · Curry’s paradox. <a href="contribute/">Propose an argument</a>.</p>
+</section>
+
+<section class="wrap-wide" id="commit-teaser">
+  <a class="feature" href="commitments/">
+    <p class="eyebrow">Your commitments</p>
+    <h2>Can you hold your views together?</h2>
+    <p>Tick the theses you accept across debates. The site checks them against every argument here, shows any conflict with the Lean-checked proof behind it, and lists the Lean-checked ways out.</p>
+    <span class="card-cta">Check your commitments →</span>
+  </a>
 </section>
 
 <section class="wrap" id="what">
@@ -516,6 +536,45 @@ def render_contribute(audit):
                   active="contrib", version=audit.lean_version)
 
 
+def render_commitments(entries, theses, audit):
+    data = {"theses": theses, "entries": [e["_lab_data"] for e in entries]}
+    areas = []
+    for t in theses:
+        if t["area"] not in areas:
+            areas.append(t["area"])
+    groups = []
+    for a in areas:
+        items = "".join(
+            f'<label class="thesis"><input type="checkbox" value="{esc(t["id"])}"><span><strong>{esc(t["name"])}</strong>'
+            f'<span class="thesis-stmt">{md(t["statement"])}</span></span></label>'
+            for t in theses if t["area"] == a)
+        groups.append(f'<fieldset class="thesis-group"><legend>{esc(a)}</legend>{items}</fieldset>')
+    body = f"""
+<main class="wrap-wide commit-page">
+<header class="commit-head">
+  <p class="eyebrow">Your commitments</p>
+  <h1>Can you hold these together?</h1>
+  <p class="lede">Tick the theses you accept. The site checks them against every argument in the atlas and reports any conflict, with the Lean-checked proof behind it and the Lean-checked ways out. Your selection stays in this browser; the link below shares it.</p>
+</header>
+<div class="commit-grid">
+  <form class="commit-theses" aria-label="Theses">{"".join(groups)}</form>
+  <section class="commit-results" aria-live="polite"></section>
+</div>
+<div class="lab-actions">
+  <button type="button" class="btn" id="commit-share">Copy link to these commitments</button>
+  <button type="button" class="btn btn-quiet" id="commit-clear">Clear</button>
+  <span class="lab-copied" hidden>Link copied</span>
+</div>
+<p class="lab-how">How this works: each argument’s Lean results say which sets of theses are inconsistent (a proof that uses only theses you hold) and which are consistent (a Lean-checked model where they all hold). Nothing here is guessed; where the atlas has neither, it says so. The atlas is small for now, so silence means only that no argument here connects your theses yet.</p>
+</main>
+<script type="application/json" id="commit-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="../assets/commitments.js" defer></script>
+"""
+    return layout("Your commitments · Philosophy in Lean", body, depth=1,
+                  desc="Tick the philosophical theses you accept and see which arguments put them in conflict, with Lean-checked proofs and ways out.",
+                  active="commit", version=audit.lean_version)
+
+
 # --------------------------------------------------------------------------- main
 
 
@@ -528,8 +587,22 @@ def main():
     if args.strict and not audit.present:
         sys.exit("strict build needs site/data/audit.json (run: lake env lean scripts/ExportAudit.lean)")
 
-    entries = sorted((json.loads(p.read_text()) for p in CONTENT.glob("*.json")), key=lambda e: e.get("order", 99))
+    theses = json.loads((CONTENT / "theses.json").read_text())["theses"]
+    thesis_ids = {t["id"] for t in theses}
+    entries = sorted((d for d in (json.loads(p.read_text()) for p in CONTENT.glob("*.json")) if "premises" in d),
+                     key=lambda e: e.get("order", 99))
     errors, report = [], []
+    for e in entries:
+        for p in e["premises"]:
+            if p.get("thesis") not in thesis_ids:
+                errors.append(f"[{e['id']}] premise {p['id']} has unknown thesis {p.get('thesis')!r}")
+        tt = e.get("lab", {}).get("target_thesis")
+        if tt and tt not in thesis_ids:
+            errors.append(f"[{e['id']}] lab target_thesis {tt!r} is not in theses.json")
+        for pr in e.get("lab", {}).get("presets", []):
+            bad = [x for x in pr["on"] if x not in {q["id"] for q in e["premises"]}]
+            if bad:
+                errors.append(f"[{e['id']}] preset {pr['id']} names unknown premises {bad}")
     for e in entries:
         resolve(e, audit, errors, report)
 
@@ -555,6 +628,8 @@ def main():
     for e in entries:
         (OUT / e["id"]).mkdir()
         (OUT / e["id"] / "index.html").write_text(render_entry(e, audit))
+    (OUT / "commitments").mkdir()
+    (OUT / "commitments" / "index.html").write_text(render_commitments(entries, theses, audit))
     for slug, fn in (("how-it-works", render_how), ("contribute", render_contribute)):
         (OUT / slug).mkdir()
         (OUT / slug / "index.html").write_text(fn(audit))

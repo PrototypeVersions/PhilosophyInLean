@@ -235,3 +235,47 @@ details.plean pre { background: var(--paper-2); border-radius: 0.4rem; padding: 
   .predict { margin-left: 1rem; margin-right: 1rem; }
   .hero { padding-top: 3rem; }
 }
+
+/* presets (named readings) */
+.lab-presets { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 1rem 0 0.25rem; }
+.lab-presets .meta-label { margin-right: 0.25rem; }
+.preset { font-family: var(--sans); font-size: 0.85rem; cursor: pointer; padding: 0.35rem 0.8rem; border-radius: 999px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink-2); }
+.preset:hover { border-color: var(--accent); color: var(--accent); }
+.preset[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); font-weight: 500; }
+.preset-note { flex-basis: 100%; font-size: 0.95rem; color: var(--muted); margin: 0.25rem 0 0; min-height: 1.4em; }
+.muted-note { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin-left: 0.5rem; }
+.btn-small { font-size: 0.85rem; padding: 0.35rem 0.75rem; }
+
+/* home feature */
+.feature { display: block; background: var(--accent); color: #fff; border-radius: 0.9rem; padding: 2rem 2.2rem; text-decoration: none; }
+.feature:hover { color: #fff; background: var(--accent-ink); }
+.feature .eyebrow { color: #cfe1e4; }
+.feature h2 { color: #fff; font-size: 1.9rem; }
+.feature p { max-width: 44rem; color: #e8f1f2; }
+.feature .card-cta { color: #fff; }
+
+/* commitments */
+.commit-page { padding-top: 3rem; }
+.commit-head h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); margin: 0 0 0.75rem; letter-spacing: -0.02em; }
+.commit-grid { display: grid; grid-template-columns: minmax(18rem, 26rem) 1fr; gap: 1.75rem; margin-top: 2rem; align-items: start; }
+.thesis-group { border: 1px solid var(--rule); border-radius: 0.75rem; background: #fff; padding: 0.75rem 1rem 0.9rem; margin: 0 0 1rem; }
+.thesis-group legend { font-family: var(--sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0 0.4rem; }
+.thesis { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.5rem; align-items: start; padding: 0.45rem 0.2rem; border-bottom: 1px solid var(--paper-2); cursor: pointer; }
+.thesis:last-child { border-bottom: none; }
+.thesis input { margin-top: 0.35rem; accent-color: var(--accent); width: 1rem; height: 1rem; }
+.thesis strong { font-family: var(--sans); font-size: 0.92rem; font-weight: 600; display: block; }
+.thesis-stmt { font-size: 0.95rem; color: var(--ink-2); }
+.commit-results { display: grid; gap: 1rem; position: sticky; top: 4.5rem; }
+.commit-summary, .commit-empty { font-size: 1.15rem; margin: 0; }
+.commit-card { border: 1px solid var(--rule); border-radius: 0.75rem; padding: 1.2rem 1.35rem; background: var(--paper); }
+.commit-card.is-conflict { background: var(--no-soft); border-color: #e7c6c2; }
+.commit-card.is-consistent { background: var(--yes-soft); border-color: #c4dcc8; }
+.commit-card.is-open, .commit-card.is-consequence { background: var(--open-soft); border-color: #e6d4a6; }
+.commit-card h3 a { color: var(--ink); text-decoration: none; }
+.commit-card .verdict { font-size: 1.2rem; margin: 0.2rem 0 0.4rem; }
+.commit-card p { font-size: 1rem; margin-bottom: 0.5rem; }
+.commit-uses { font-family: var(--sans); font-size: 0.82rem !important; color: var(--muted); }
+.commit-proof { font-size: 0.95rem !important; color: var(--ink-2); }
+.commit-outs { margin: 0.25rem 0 0.75rem; padding-left: 1.1rem; font-size: 0.98rem; }
+@media (max-width: 760px) { .commit-grid { grid-template-columns: 1fr; } .commit-results { position: static; } }
+.commit-card p.meta-label { font-size: 0.72rem; margin: 0.6rem 0 0.2rem; }
