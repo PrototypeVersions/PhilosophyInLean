@@ -1,18 +1,101 @@
 {
   "_about": "Shared vocabulary of theses. A premise in any entry points here with its \"thesis\" field, so one thesis can appear in many arguments. 'Your commitments' is built from this list.",
   "theses": [
-    {"id": "knowability", "area": "Epistemology", "name": "Knowability", "statement": "Every truth could be known."},
-    {"id": "cartesian-knowability", "area": "Epistemology", "name": "Restricted (Cartesian) knowability", "statement": "Every truth of a knowable kind could be known."},
-    {"id": "factivity", "area": "Epistemology", "name": "Factivity of knowledge", "statement": "Whatever is known is true."},
-    {"id": "distribution", "area": "Epistemology", "name": "Knowledge distributes over conjunction", "statement": "Whoever knows a conjunction knows each of its parts."},
-    {"id": "non-omniscience", "area": "Epistemology", "name": "Non-omniscience", "statement": "Some truth is never known."},
-    {"id": "free-choice", "area": "Free will", "name": "We have choices", "statement": "Someone has, or had, a choice about some truth concerning what they do."},
-    {"id": "determinism", "area": "Free will", "name": "Determinism", "statement": "The remote past and the laws of nature together entail every truth."},
-    {"id": "fixed-past", "area": "Free will", "name": "Fixity of the past", "statement": "Nobody has a choice about the remote past."},
-    {"id": "fixed-laws", "area": "Free will", "name": "Fixity of the laws", "statement": "Nobody has a choice about the laws of nature."},
-    {"id": "fixed-past-and-laws", "area": "Free will", "name": "Joint fixity of past and laws", "statement": "Nobody has a choice about the past and the laws taken together."},
-    {"id": "rule-alpha", "area": "Free will", "name": "Rule α", "statement": "Nobody has a choice about what is necessarily true."},
-    {"id": "rule-beta", "area": "Free will", "name": "Rule β", "statement": "No choice about p, and no choice about whether p leads to q, means no choice about q."},
-    {"id": "no-choice-closure", "area": "Free will", "name": "Closure of ‘no choice’ under entailment", "statement": "Nobody has a choice about what is entailed by something nobody has a choice about."}
+    {
+      "id": "knowability",
+      "area": "Epistemology",
+      "name": "Knowability",
+      "statement": "Every truth could be known."
+    },
+    {
+      "id": "cartesian-knowability",
+      "area": "Epistemology",
+      "name": "Restricted (Cartesian) knowability",
+      "statement": "Every truth of a knowable kind could be known."
+    },
+    {
+      "id": "factivity",
+      "area": "Epistemology",
+      "name": "Factivity of knowledge",
+      "statement": "Whatever is known is true."
+    },
+    {
+      "id": "distribution",
+      "area": "Epistemology",
+      "name": "Knowledge distributes over conjunction",
+      "statement": "Whoever knows a conjunction knows each of its parts."
+    },
+    {
+      "id": "non-omniscience",
+      "area": "Epistemology",
+      "name": "Non-omniscience",
+      "statement": "Some truth is never known."
+    },
+    {
+      "id": "free-choice",
+      "area": "Free will",
+      "name": "We have choices",
+      "statement": "Someone has, or had, a choice about some truth concerning what they do."
+    },
+    {
+      "id": "determinism",
+      "area": "Free will",
+      "name": "Determinism",
+      "statement": "The remote past and the laws of nature together entail every truth."
+    },
+    {
+      "id": "fixed-past",
+      "area": "Free will",
+      "name": "Fixity of the past",
+      "statement": "Nobody has a choice about the remote past."
+    },
+    {
+      "id": "fixed-laws",
+      "area": "Free will",
+      "name": "Fixity of the laws",
+      "statement": "Nobody has a choice about the laws of nature."
+    },
+    {
+      "id": "fixed-past-and-laws",
+      "area": "Free will",
+      "name": "Joint fixity of past and laws",
+      "statement": "Nobody has a choice about the past and the laws taken together."
+    },
+    {
+      "id": "rule-alpha",
+      "area": "Free will",
+      "name": "Rule α",
+      "statement": "Nobody has a choice about what is necessarily true."
+    },
+    {
+      "id": "rule-beta",
+      "area": "Free will",
+      "name": "Rule β",
+      "statement": "No choice about p, and no choice about whether p leads to q, means no choice about q."
+    },
+    {
+      "id": "no-choice-closure",
+      "area": "Free will",
+      "name": "Closure of ‘no choice’ under entailment",
+      "statement": "Nobody has a choice about what is entailed by something nobody has a choice about."
+    },
+    {
+      "id": "fine-grained-propositions",
+      "area": "Logic and language",
+      "name": "Fine-grained propositions",
+      "statement": "Distinct classes of propositions yield distinct propositions of the form ‘everything in this class is true’."
+    },
+    {
+      "id": "propositional-comprehension",
+      "area": "Logic and language",
+      "name": "Unrestricted comprehension for propositions",
+      "statement": "Every condition on propositions determines a class of propositions."
+    },
+    {
+      "id": "diagonal-class",
+      "area": "Logic and language",
+      "name": "The Russell–Myhill diagonal class exists",
+      "statement": "There is a class of all propositions of the form ‘everything in C is true’ that are not themselves in C."
+    }
   ]
 }
