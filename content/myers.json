@@ -1,0 +1,106 @@
+{
+  "id": "myers",
+  "order": 2,
+  "title": "Myers’ Paradox",
+  "kicker": "Philosophical logic · Intensional paradoxes · Dialetheism",
+  "dek": "Some contingent truths can never be truly believed, and that is enough to make any contradiction possible.",
+  "note": "Disclosure: the paradox is due to this site’s editor, Blake A. Myers. Graham Priest’s published reply is presented alongside it.",
+  "card_finding": "Lean checks both readings. Classically, the contradiction needs no classical logic, and only one step, (iv′), uses it. In Priest’s LP, step (iv) is a disjunctive syllogism, which fails.",
+  "lean_file": "PhilosophyInLean/Myers.lean",
+  "prediction": {
+    "question": "Omar believes: “Some narwhal weighs more than 1.5 tonnes, and no one ever truly believes anything that strictly entails that.” Could his belief be true?",
+    "options": [
+      {"label": "Yes, if the narwhal fact holds", "response": "Myers’ first lemma says no. If Omar’s belief were true, it would itself be a true belief in something that strictly entails the narwhal claim, which would make its second half false. The proposition can be true, but no one can ever truly believe it. The paradox is built from that fact."},
+      {"label": "No, never", "response": "Right: that is Myers’ Lemma 1, and Lean checks it below. Now put Omar in a world where his is the only such belief, and add Sarah believing the mirror-image claim about ¬W. Watch what follows."},
+      {"label": "Not sure", "response": "Read on: the argument turns that hesitation into a proof, and then into a paradox."}
+    ]
+  },
+  "intro": [
+    "In “A Paradox Involving Representational States and Activities” (*Thought*, 2019), Blake Myers first proves that some contingently true propositions cannot be truly believed. He then uses that result to derive a contradiction at a possible world. Since the narwhal claim W can be any contingent proposition, the conclusion is that for every contingent p, it is possible that both p and not-p.",
+    "Let W be <some narwhal weighs more than 1.5 t>. Let R be <no one at any time truly occurrently believes a proposition that entails W but is not entailed by W>, and let N be the same claim for ¬W. Now imagine a world μ* where Omar believes (W ∧ R), Sarah believes (¬W ∧ N), and each belief is the only one of its kind.",
+    "In 2021 Graham Priest gave a dialetheic analysis in the same journal. Using the paraconsistent logic LP, he argues both that a dialetheist could accept the conclusion and that the argument is invalid, because it relies on disjunctive syllogism. Both readings are on this page."
+  ],
+  "premises": [
+    {"id": "omar", "label": "P1", "name": "Omar’s belief", "text": "At μ*, Omar occurrently believes (W ∧ R).", "formal": "B(μ*, W ∧ R)", "lean": "PhilosophyInLean.Myers.OmarBelieves"},
+    {"id": "omarOnly", "label": "P2", "name": "Omar’s is the only one", "text": "At μ*, no other proposition that strictly entails W is ever believed.", "formal": "∀q (q ⊐ W ∧ B(μ*, q) → q = W ∧ R)", "lean": "PhilosophyInLean.Myers.OmarOnly"},
+    {"id": "sarah", "label": "P3", "name": "Sarah’s belief", "text": "At μ*, Sarah occurrently believes (¬W ∧ N).", "formal": "B(μ*, ¬W ∧ N)", "lean": "PhilosophyInLean.Myers.SarahBelieves"},
+    {"id": "sarahOnly", "label": "P4", "name": "Sarah’s is the only one", "text": "At μ*, no other proposition that strictly entails ¬W is ever believed.", "formal": "∀q (q ⊐ ¬W ∧ B(μ*, q) → q = ¬W ∧ N)", "lean": "PhilosophyInLean.Myers.SarahOnly"},
+    {"id": "sw", "label": "P5", "name": "(W ∧ R) strictly entails W", "text": "(W ∧ R) entails W, but W does not entail (W ∧ R): at some world, W is true and someone truly believes something strictly stronger than W.", "formal": "(W ∧ R) ⊐ W", "lean": "PhilosophyInLean.Myers.StrictW"},
+    {"id": "sn", "label": "P6", "name": "(¬W ∧ N) strictly entails ¬W", "text": "The same for ¬W and N.", "formal": "(¬W ∧ N) ⊐ ¬W", "lean": "PhilosophyInLean.Myers.StrictNotW"}
+  ],
+  "premise_note": "P1–P4 describe the scenario world μ*. Myers asserts P5 and P6 in passing (“for, (W & R) entails W but is not entailed by W”); here they are explicit premises.",
+  "conclusion": {"text": "W and ¬W are both true at μ*: a possible contradiction. Classically: no possible world satisfies P1–P6.", "formal": "W(μ*) ∧ ¬W(μ*)"},
+  "steps": [
+    {"text": "**Lemma 1.** No one can truly believe (W ∧ R): a true belief in it would be a true belief in something strictly stronger than W, making R false.", "uses": ["sw"], "lean": "PhilosophyInLean.Myers.lemma1"},
+    {"text": "**Lemma 2.** Likewise, no one can truly believe (¬W ∧ N).", "uses": ["sn"], "lean": "PhilosophyInLean.Myers.lemma2"},
+    {"text": "(iii) At μ*, the only belief in something strictly stronger than W is in (W ∧ R), and by Lemma 1 it isn’t true. So R is true at μ*.", "uses": ["omarOnly", "sw"], "lean": "PhilosophyInLean.Myers.r_at_star"},
+    {"text": "(iv) Omar believes (W ∧ R), but not truly, and R is true. So W is false at μ*.", "uses": ["omar"], "lean": "PhilosophyInLean.Myers.w_false_at_star"},
+    {"text": "(iv′) The same reasoning on Sarah’s side shows ¬W is false at μ*, so W is true there.", "uses": ["sarah", "sarahOnly", "sn"], "lean": "PhilosophyInLean.Myers.w_true_at_star"},
+    {"text": "So both W and ¬W hold at μ*. W was an arbitrary contingent proposition, so every contradiction is possible.", "uses": [], "lean": "PhilosophyInLean.Myers.paradox"}
+  ],
+  "lab": {
+    "question": "In classical logic, can all the premises you leave switched on hold at one world?",
+    "default_on": ["omar", "omarOnly", "sarah", "sarahOnly", "sw", "sn"],
+    "target": null,
+    "entailing": ["paradox"],
+    "labels": {
+      "entailed": "No. No world satisfies these premises.",
+      "possible": "Yes. Lean has checked a model where they all hold.",
+      "open": "Open. No proof or countermodel yet."
+    },
+    "presets": [
+      {"id": "myers", "label": "Myers (2019)", "on": ["omar", "omarOnly", "sarah", "sarahOnly", "sw", "sn"], "note": "The full scenario. Classically, no world satisfies it; Myers concludes that a contradiction is possible."},
+      {"id": "nonstrict", "label": "Drop strictness (P5)", "on": ["omar", "omarOnly", "sarah", "sarahOnly", "sn"], "note": "If W already entails R, Lemma 1 fails, and the scenario becomes consistent."}
+    ]
+  },
+  "claims": [
+    {"id": "paradox", "lean": "PhilosophyInLean.Myers.paradox", "headline": "Classically, the six conditions cannot hold together at any world.", "text": "Lean checks Myers’ derivation end to end. It uses all six premises, and reaching the contradiction needs no classical logic. In classical logic the argument is therefore a valid reductio: there is no world like μ*. Myers instead takes μ* to be possible and concludes that a contradiction is possible; the dispute is over which of these to accept.", "uses": ["omar", "omarOnly", "sarah", "sarahOnly", "sw", "sn"], "classical": false},
+    {"id": "lemma1", "lean": "PhilosophyInLean.Myers.lemma1", "headline": "Lemma 1 needs only strictness.", "text": "No one, at any world, truly believes (W ∧ R), given only that (W ∧ R) strictly entails W. Nothing about belief is used, which bears out Myers’ claim (§6) that the paradox extends to asserting, hoping, imagining and the like.", "uses": ["sw"], "classical": false},
+    {"id": "r_true", "lean": "PhilosophyInLean.Myers.r_at_star", "headline": "‘R is true at μ*’ never consults Omar’s belief.", "text": "It follows from P2 (no other strict strengthening of W is believed at μ*) and P5 alone.", "uses": ["omarOnly", "sw"], "classical": false},
+    {"id": "w_false", "lean": "PhilosophyInLean.Myers.w_false_at_star", "headline": "Step (iv): W is false at μ*.", "text": "From Omar’s belief, its being the only one, and strictness. Priest’s objection targets inferences of exactly this form.", "uses": ["omar", "omarOnly", "sw"], "classical": false},
+    {"id": "w_true", "lean": "PhilosophyInLean.Myers.w_true_at_star", "headline": "Step (iv′), ‘W is true at μ*’, is the one step that uses classical logic.", "text": "Sarah’s side shows constructively that W is *not false* at μ*. Getting to ‘W is true’ takes double-negation elimination, and Lean’s axiom report flags it. The contradiction itself doesn’t need this step: ‘W is false’ and ‘W is not false’ already clash.", "uses": ["sarah", "sarahOnly", "sn"], "classical": true},
+    {"id": "lemma2", "lean": "PhilosophyInLean.Myers.lemma2", "headline": "Lemma 2 needs only P6.", "text": "", "uses": ["sn"], "classical": false, "minor": true}
+  ],
+  "logic": {
+    "title": "Priest’s reading: switch the logic to LP",
+    "intro": "In LP, Graham Priest’s *logic of paradox*, a sentence can be true, false, or both. Valid inference preserves being *at least true*. Lean checks each form below against every assignment of LP values.",
+    "rows": [
+      {"form": "Disjunctive syllogism: from A and ¬(A ∧ B), infer ¬B", "where": "Step (iv), from R and ¬(W ∧ R) to ¬W; and Priest’s final step from G and ¬(G ∧ M) to ¬M", "lp": false, "lean": "PhilosophyInLean.Myers.LP.ds_invalid"},
+      {"form": "Modus ponens for the material conditional", "where": "Inside the deduction that G holds at the scenario world (Priest’s formalization)", "lp": false, "lean": "PhilosophyInLean.Myers.LP.material_mp_invalid"},
+      {"form": "Excluded middle: A ∨ ¬A", "where": "Stage 1, the reasoning behind Lemmas 1 and 2", "lp": true, "lean": "PhilosophyInLean.Myers.LP.lem_valid"},
+      {"form": "Simplification: from A ∧ B, infer B", "where": "Throughout: from a true conjunction to its parts", "lp": true, "lean": "PhilosophyInLean.Myers.LP.simplification_valid"},
+      {"form": "Explosion: from A and ¬A, infer anything", "where": "Not used by the argument; shown for contrast", "lp": false, "lean": "PhilosophyInLean.Myers.LP.explosion_invalid"}
+    ],
+    "after": "Priest’s counter-valuation: let G be both true and false, and M be true. Then G and ¬(G ∧ M) are both at least true, but ¬M is not. Lean checks this valuation. Priest notes that the other uses of these forms are truth-preserving in his model, because the predicates involved behave classically, so the failure is located at the final disjunctive syllogism. He also argues that, with suitable accessibility relations, a dialetheist can accept the conclusion that everything is possible without triviality. That modal part of his analysis is not yet formalized here.",
+    "after_lean": "PhilosophyInLean.Myers.LP.priest_countervaluation",
+    "classical_lean": "PhilosophyInLean.Myers.ds_classical"
+  },
+  "models": [
+    {"id": "nonstrict", "lean": "PhilosophyInLean.Myers.model_nonstrict", "title": "When W already entails R", "drops": "sw", "text": "Three worlds. W is true only at μ*, so nothing is strictly stronger than W except the empty proposition, and W entails R. Omar and Sarah hold their beliefs at μ*, each the only one of its kind, and (¬W ∧ N) strictly entails ¬W. Every condition except P5 holds, and there is no contradiction. Lemma 1 depends on strictness, and so does the paradox.", "satisfies": ["omar", "omarOnly", "sarah", "sarahOnly", "sn"], "violates": ["sw"]}
+  ],
+  "objections": [
+    {"id": "priest-ds", "on": "claim:w_false", "title": "The argument is invalid: it relies on disjunctive syllogism",
+     "text": "Priest argues that in a paraconsistent logic such as LP the argument fails at the disjunctive syllogism: from G and ¬(G ∧ M) one may not infer ¬M. In his countermodel, someone says just one thing, which is both true and false. Step (iv) here has the same form, inferring ¬W from R and ¬(W ∧ R).",
+     "source": "Priest, G. (2021). “Myers’ Paradox.” *Thought* 10: 147–154, §5."},
+    {"id": "priest-accept", "on": "claim:paradox", "title": "A dialetheist can accept the conclusion",
+     "text": "Priest also shows that, in modal LP, if the accessible worlds include a trivial world where everything is both true and false, ‘everything is possible’ holds without the actual world becoming trivial. The cost is a tightly constrained accessibility relation, and the option is lost if the language has a backward-looking necessity or an actuality operator.",
+     "source": "Priest (2021), §4."},
+    {"id": "possibility", "on": "premise:omar", "title": "Is the scenario world really possible?",
+     "text": "Classically, Lean shows that no world satisfies P1–P6. Someone who holds to classical logic must therefore deny that μ* is possible, and say which condition fails and why. The countermodel shows that strictness (P5) is one place to look. Responses are invited here.",
+     "source": "Editorial note: an open question, not a published objection."}
+  ],
+  "choices": [
+    {"id": "worlds", "title": "Propositions are sets of worlds", "text": "A proposition is the set of worlds where it is true, and ‘the only proposition believed’ uses identity of those sets. Myers’ argument uses only entailment, which this respects. Priest instead adds a primitive propositional-identity predicate."},
+    {"id": "belief", "title": "Belief is an arbitrary relation", "text": "‘At w, someone at some time occurrently believes p’ is modelled as an arbitrary relation between worlds and propositions. Lean accepts the proof without any assumption about it, which supports Myers’ claim that the paradox extends to asserting, hoping, imagining, writing and uttering."},
+    {"id": "possible", "title": "‘A possible world μ*’ becomes a world of the model", "text": "Myers supposes a possible world where the scenario holds. Here μ* is a designated world of an arbitrary model. In classical logic, the result that no world of any model satisfies P1–P6 is then the claim that the scenario is impossible."},
+    {"id": "strict", "title": "Strictness is made explicit", "text": "P5 and P6 are stated as premises. The countermodel shows that P5 does real work."},
+    {"id": "lp", "title": "Only the propositional core of Priest’s analysis is formalized", "text": "Priest works in constant-domain modal LP with propositional quantifiers and a propositional-identity predicate. Lean here checks the inference forms at issue over LP’s three truth values, together with his counter-valuation. His full model, and his modal argument that a dialetheist can accept the conclusion, are on the list."}
+  ],
+  "sources": [
+    {"text": "Myers, B. (2019). “A Paradox Involving Representational States and Activities.” *Thought* 8: 96–100.", "url": "https://doi.org/10.1002/tht3.409"},
+    {"text": "Priest, G. (2021). “Myers’ Paradox.” *Thought* 10: 147–154.", "url": "https://doi.org/10.1002/tht3.480"},
+    {"text": "Priest, G. (1979). “The Logic of Paradox.” *Journal of Philosophical Logic* 8: 219–241."},
+    {"text": "Prior, A. N. (1961). “On a Family of Paradoxes.” *Notre Dame Journal of Formal Logic* 2: 16–32."}
+  ],
+  "review": {"status": "pending"}
+}

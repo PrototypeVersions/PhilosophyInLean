@@ -20,6 +20,7 @@ For each entry the site reports:
 | Entry | Lean | Page |
 |---|---|---|
 | Fitch's paradox of knowability | [`Fitch.lean`](PhilosophyInLean/Fitch.lean) | [`content/fitch.json`](content/fitch.json) |
+| Myers' paradox, with Priest's LP analysis | [`Myers.lean`](PhilosophyInLean/Myers.lean) | [`content/myers.json`](content/myers.json) |
 | Van Inwagen's Consequence Argument | [`Consequence.lean`](PhilosophyInLean/Consequence.lean) | [`content/consequence.json`](content/consequence.json) |
 | The Russell–Myhill paradox | [`RussellMyhill.lean`](PhilosophyInLean/RussellMyhill.lean) | [`content/russell-myhill.json`](content/russell-myhill.json) |
 

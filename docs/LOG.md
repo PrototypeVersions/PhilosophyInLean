@@ -73,3 +73,30 @@ commitments page and presets; strict CI build (see the commit for this session).
 Grim, Curry, the Knower.
 
 **Needs the editor.** Same as Session 1: Myers paper; form backend; licences/name; reviewer names.
+
+## Session 3: 2026-12-11 (Claude): Myers' paradox, from the papers
+
+**Inputs.** The editor supplied Myers (2019, *Thought* 8: 96–100) and Priest (2021, *Thought* 10:
+147–154). The entry was formalized fresh from these papers. GPT's earlier bilateral-LP
+"accuracy test" variant (in PrototypeVersions/Philosophy_in_Lean) was not used and remains a
+possible rival reading.
+
+**Built.** `PhilosophyInLean/Myers.lean`, `content/myers.json`:
+- Classical reading: premises P1–P4 (the scenario at μ*), P5–P6 (strictness, made explicit);
+  Lemma 1/2 (strictness only), R true at μ* (P2, P5), W false (P1, P2, P5), W true (P3, P4, P6,
+  the only classical step), and the contradiction (all six, constructive).
+- Countermodel: drop P5 (W entails R): three worlds, all other conditions hold.
+- Priest's reading: LP truth values; Lean checks that disjunctive syllogism, material modus
+  ponens and explosion are LP-invalid while excluded middle and simplification are LP-valid;
+  Priest's counter-valuation (G both, M true). Rendered as a "Switch the logic" table; the
+  build checks each row's LP verdict against the polarity of the Lean statement.
+- Objections: Priest's DS diagnosis (attached to step iv), Priest's "a dialetheist can accept
+  the conclusion" (attached to the contradiction), and an editorial open question on whether
+  μ* is possible.
+- Disclosure note on the page (the editor is the paradox's author). The site generator gained
+  `note` and `logic` fields, and premises without a thesis are allowed.
+
+**Next.** Queue item 1 (Myers, deeper), search, Grim, Curry, the Knower.
+
+**Needs the editor.** Fidelity check of the Myers page (you are the author, so you are its ideal
+first reviewer); form backend; licences/name; reviewer names.

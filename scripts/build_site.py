@@ -109,6 +109,20 @@ def resolve(entry, audit, errors, report):
         c["uses"], c["classical"], c["verified"] = used, classical, True
         report.append(f"  {eid}.{c['id']:<14} uses {', '.join(used) or '-':<40} classical={'yes' if classical else 'no'}")
 
+    lg = entry.get("logic")
+    if lg:
+        for row in lg["rows"]:
+            d = need(row["lean"], "logic row")
+            row["verified"] = bool(d)
+            if d:
+                invalid = d.get("statement", "").lstrip().startswith("¬")
+                if invalid == row["lp"]:
+                    errors.append(f"[{eid}] logic row {row['form'][:40]!r}: prose says LP-valid={row['lp']}, Lean's statement says {not invalid}")
+                report.append(f"  {eid}.logic {'valid  ' if not invalid else 'INVALID'} in LP: {row['form'][:60]}")
+        for k in ("after_lean", "classical_lean"):
+            if lg.get(k):
+                need(lg[k], "logic reference")
+
     for m in entry["models"]:
         names = [m["lean"]] + m.get("also", [])
         m["verified"] = False
@@ -330,6 +344,19 @@ def render_entry(entry, audit):
     }
 
     entry["_lab_data"] = lab_data
+    lg = entry.get("logic")
+    logic_html = ""
+    if lg:
+        rows = "".join(
+            f'<tr class="{"ok" if r["lp"] else "fails"}"><td>{md(r["form"])}<span class="logic-where">{md(r["where"])}</span></td>'
+            f'<td class="lv">valid</td><td class="lv">{"valid" if r["lp"] else "<strong>invalid</strong>"}'
+            f'{" <span class=check>✓ Lean</span>" if r.get("verified") else ""}<br>{lean_link(entry, r["lean"])}</td></tr>'
+            for r in lg["rows"])
+        logic_html = (f'<section class="wrap" id="logic"><h2>{md(lg["title"])}</h2><p>{md(lg["intro"])}</p>'
+                      f'<div class="logic-wrap"><table class="logic"><thead><tr><th>Inference form</th><th>Classical</th><th>LP</th></tr></thead>'
+                      f'<tbody>{rows}</tbody></table></div><p>{md(lg["after"])}</p>'
+                      f'<p class="muted-note">Lean: {lean_link(entry, lg["after_lean"])} (counter-valuation) · {lean_link(entry, lg["classical_lean"])} (classical disjunctive syllogism). '
+                      f'Classical validity of the other forms is standard.</p></section>')
     add_obj = issue_link("challenge.yml", f"[{eid}] Objection: ", entry=eid, target="(premise, step, result or choice)")
     if objs:
         cards = "".join(
@@ -349,8 +376,9 @@ def render_entry(entry, audit):
   <p class="kicker">{esc(entry["kicker"])}</p>
   <h1>{esc(entry["title"])}</h1>
   <p class="dek">{md(entry["dek"])}</p>
+  {f'<p class="entry-note">{md(entry["note"])}</p>' if entry.get("note") else ""}
   <ul class="status">{status}</ul>
-  <nav class="toc" aria-label="On this page"><a href="#argument">Argument</a><a href="#steps">Step by step</a><a href="#lab">Lab</a><a href="#findings">Findings</a><a href="#models">Countermodels</a><a href="#objections">Objections</a><a href="#choices">Translation choices</a><a href="#sources">Sources</a></nav>
+  <nav class="toc" aria-label="On this page"><a href="#argument">Argument</a><a href="#steps">Step by step</a><a href="#lab">Lab</a><a href="#findings">Findings</a>{'<a href="#logic">Switch the logic</a>' if entry.get("logic") else ""}<a href="#models">Countermodels</a><a href="#objections">Objections</a><a href="#choices">Translation choices</a><a href="#sources">Sources</a></nav>
 </header>
 
 <section class="predict wrap" id="predict">
@@ -396,6 +424,7 @@ def render_entry(entry, audit):
   <div class="findings">{findings}</div>
 </section>
 
+{logic_html}
 <section class="wrap" id="models">
   <h2>Countermodels</h2>
   <p>Each model is a small structure that Lean has checked: every premise listed under <em>Holds</em> is true in it, and every premise under <em>Fails</em> is false. Together they show that each premise does real work.</p>
@@ -464,7 +493,7 @@ def render_home(entries, audit):
 <section class="wrap-wide" id="entries">
   <h2>The arguments</h2>
   <div class="cards">{"".join(cards)}</div>
-  <p class="planned"><strong>In preparation:</strong> Myers’ paradox and Priest’s reply · Grim’s Cantorian argument against omniscience · Curry’s paradox · the Knower paradox · Gödel’s ontological argument. <a href="contribute/">Propose an argument</a>.</p>
+  <p class="planned"><strong>In preparation:</strong> Grim’s Cantorian argument against omniscience · Curry’s paradox · the Knower paradox · Gödel’s ontological argument. <a href="contribute/">Propose an argument</a>.</p>
 </section>
 
 <section class="wrap-wide" id="commit-teaser">
@@ -629,7 +658,7 @@ def main():
     errors, report = [], []
     for e in entries:
         for p in e["premises"]:
-            if p.get("thesis") not in thesis_ids:
+            if p.get("thesis") and p["thesis"] not in thesis_ids:
                 errors.append(f"[{e['id']}] premise {p['id']} has unknown thesis {p.get('thesis')!r}")
         tt = e.get("lab", {}).get("target_thesis")
         if tt and tt not in thesis_ids:

@@ -37,7 +37,7 @@ Checked/Fully audited tiers, the Lean criteria above.
 - [x] Lab with premise toggles, named positions (presets), shareable links
 - [x] Shared thesis registry; **Your commitments** page
 - [x] "Open in Lean's web editor" links (nothing to install)
-- [ ] Myers' paradox entry (port GPT's LP reconstruction; author's reading vs Priest's) **needs the paper**
+- [x] Myers' paradox entry: classical derivation audited, Priest's LP analysis as a "switch the logic" table, one countermodel
 - [ ] Contributions without a GitHub account (on-site form) **needs editor's choice of backend**
 - [ ] Site search
 - [x] Objections attached to specific premises, results and translation choices, displayed on the page
@@ -65,10 +65,9 @@ sources (the editor supplies PDFs) and specialist review.
 
 ## Queue (next sessions, in order)
 
-1. **Myers' paradox**: port `dist/proofs/Myers.lean` from PrototypeVersions/Philosophy_in_Lean
-   into `PhilosophyInLean/Myers.lean` (core Lean, house style), entry page with readings
-   (ordinary LP / exclusive accuracy / inclusive accuracy) and Priest's reply as a rival
-   reading. Blocked on: the editor's paper(s) for fidelity.
+1. **Myers, deeper**: countermodels for P1–P4 and P6 (the scenario world without each condition);
+   Priest's full modal-LP countermodel (a world where G ∧ M is both true and false) and his
+   Stage-1 "everything is possible" model; a page on the family (Prior 1961, Kaplan 1995).
 2. **On-site contribution form** (no GitHub account): either a Google Form (zero setup)
    or a small serverless endpoint that files GitHub issues. Blocked on: editor's choice.
 3. **Search** across entries and theses (static index, client-side).
@@ -78,3 +77,4 @@ sources (the editor supplies PDFs) and specialist review.
 7. Editorial-policy page; release tagging + Zenodo DOI.
 8. Syntactic version of Tennant's restriction (consistency of Kp) for Fitch.
 9. Formalize Edgington's actuality-operator reading of knowability as a rival Fitch reading (objection already on the page).
+10. **Editor's inbox**: one file format the editor can send (notes, PDFs, contributions) that a session turns into reviewed edits. Deferred at the editor's request.
