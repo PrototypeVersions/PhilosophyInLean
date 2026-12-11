@@ -51,3 +51,25 @@ commitments page and presets; strict CI build (see the commit for this session).
 2. Contribution form without GitHub: Google Form or serverless endpoint (D14).
 3. Confirm licences (D12) and the site name (D13).
 4. Names of possible fidelity reviewers for Fitch and the Consequence Argument.
+
+## Session 2: 2026-12-11 (Claude): third entry and objections
+
+**Built.**
+- *Russell–Myhill paradox* (`PhilosophyInLean/RussellMyhill.lean`, `content/russell-myhill.json`):
+  fine-grained propositions + comprehension ⊢ ⊥ (constructive); only the diagonal class is
+  needed; countermodels: coarse-grained (Lean's own Prop; fine-grainedness fails, shown with
+  propext) and restricted classes (toy model). Presets: the paradox, coarse-grained,
+  restrict the classes. New theses in `content/theses.json` (area "Logic and language").
+- **Objections**: `objections[]` in content files, each attached to `premise:<id>`,
+  `claim:<id>` or `choice:<id>`; build validates targets; shown in an Objections section with
+  counts linked from the targeted premise, result or choice. Seeded with sourced objections
+  (Tennant/Dummett restriction, Edgington's actuality reading, Williamson's intuitionist
+  reply; Widerker and McKay–Johnson on β, Lewis on fixed laws, Merlussi on the reading of N;
+  coarse-grained and ramified responses to Russell–Myhill).
+
+**Verified.** Russell–Myhill Lean compiled in CI on first push; strict build (this commit).
+
+**Next.** Myers' paradox (blocked on the paper), on-site form (blocked on choice), search,
+Grim, Curry, the Knower.
+
+**Needs the editor.** Same as Session 1: Myers paper; form backend; licences/name; reviewer names.

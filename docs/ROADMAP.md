@@ -40,7 +40,8 @@ Checked/Fully audited tiers, the Lean criteria above.
 - [ ] Myers' paradox entry (port GPT's LP reconstruction; author's reading vs Priest's) **needs the paper**
 - [ ] Contributions without a GitHub account (on-site form) **needs editor's choice of backend**
 - [ ] Site search
-- [ ] Objections attached to specific steps, displayed on the page
+- [x] Objections attached to specific premises, results and translation choices, displayed on the page
+- [x] Third entry: Russell–Myhill paradox
 
 ### M2: Public release (Leiter-ready) (target: 12–18 further sessions)
 Contents: 8–10 fully audited entries (tentative: Fitch, Consequence, Myers/Priest,
@@ -68,14 +69,12 @@ sources (the editor supplies PDFs) and specialist review.
    into `PhilosophyInLean/Myers.lean` (core Lean, house style), entry page with readings
    (ordinary LP / exclusive accuracy / inclusive accuracy) and Priest's reply as a rival
    reading. Blocked on: the editor's paper(s) for fidelity.
-2. **Objections on the page**: `content/<entry>.json` gains `objections[]` attached to
-   premise/step ids, with source and contributor credit; shown beside the step.
-3. **On-site contribution form** (no GitHub account): either a Google Form (zero setup)
+2. **On-site contribution form** (no GitHub account): either a Google Form (zero setup)
    or a small serverless endpoint that files GitHub issues. Blocked on: editor's choice.
-4. **Search** across entries and theses (static index, client-side).
-5. **Russell–Myhill paradox** (Cantorian; constructive; coarse- vs fine-grained propositions).
-6. **Grim's Cantorian argument against omniscience** (links to Fitch via theses).
-7. **Curry's paradox** and **the Knower paradox** (links to Fitch: knowability/factivity).
-8. **Gödel/Scott ontological argument** (credit Benzmüller et al.'s formalizations).
-9. Editorial-policy page; release tagging + Zenodo DOI.
-10. Syntactic version of Tennant's restriction (consistency of Kp) for Fitch.
+3. **Search** across entries and theses (static index, client-side).
+4. **Grim's Cantorian argument against omniscience** (links to Fitch via theses; shares the Cantorian core with Russell–Myhill, so factor out a common Cantor lemma).
+5. **Curry's paradox** and **the Knower paradox** (links to Fitch: knowability/factivity).
+6. **Gödel/Scott ontological argument** (credit Benzmüller et al.'s formalizations).
+7. Editorial-policy page; release tagging + Zenodo DOI.
+8. Syntactic version of Tennant's restriction (consistency of Kp) for Fitch.
+9. Formalize Edgington's actuality-operator reading of knowability as a rival Fitch reading (objection already on the page).

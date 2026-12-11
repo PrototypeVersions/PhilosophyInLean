@@ -418,9 +418,35 @@
     {
       "text": "Vihvelin, K. “Arguments for Incompatibilism.” *Stanford Encyclopedia of Philosophy*.",
       "url": "https://plato.stanford.edu/entries/incompatibilism-arguments/"
+    },
+    {
+      "text": "Widerker, D. (1987). “On an Argument for Incompatibilism.” *Analysis* 47(1): 37–41."
     }
   ],
   "review": {
     "status": "pending"
-  }
+  },
+  "objections": [
+    {
+      "id": "beta-counter",
+      "on": "premise:beta",
+      "title": "Rule β has counterexamples",
+      "text": "Widerker, and later McKay and Johnson, give counterexamples to β. McKay and Johnson show that α and β together imply Agglomeration, which fails in a coin-toss case: you have no choice about the coin’s not landing heads, and none about its not landing tails, yet you can make it false that it lands neither, by tossing it. The model ‘Two ways things could go’ has the same structure.",
+      "source": "Widerker, D. (1987). “On an Argument for Incompatibilism.” *Analysis* 47(1): 37–41; McKay and Johnson (1996)."
+    },
+    {
+      "id": "lewis",
+      "on": "premise:laws",
+      "title": "We can act so that a law would have been broken",
+      "text": "Lewis distinguishes the absurd claim that we can break a law from the weaker claim that we can do something such that, had we done it, a law would have been broken. Compatibilists can accept the weaker claim, which denies the fixity premise in the sense the argument needs.",
+      "source": "Lewis, D. (1981). “Are We Free to Break the Laws?” *Theoria* 47(3): 113–121."
+    },
+    {
+      "id": "reading",
+      "on": "choice:ensure",
+      "title": "The counterexample depends on how ‘no choice’ is read",
+      "text": "Merlussi argues that McKay and Johnson’s counterexample succeeds only on a particular interpretation of ‘no choice about’ and if one rejects conditional excluded middle, and that β is valid on Stalnaker’s theory of counterfactuals.",
+      "source": "Merlussi, P. (2022). “Revisiting McKay and Johnson’s Counterexample to (β).” *Philosophical Explorations* 25(2): 189–203."
+    }
+  ]
 }

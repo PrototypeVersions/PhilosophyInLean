@@ -203,6 +203,27 @@ def lean_link(entry, name):
 def render_entry(entry, audit):
     eid, prem = entry["id"], entry["premises"]
     by = {p["id"]: p for p in prem}
+    objs = entry.get("objections", [])
+    obj_on = {}
+    for o in objs:
+        obj_on.setdefault(o["on"], []).append(o)
+
+    def obj_link(key):
+        lst = obj_on.get(key, [])
+        if not lst:
+            return ""
+        n = len(lst)
+        return f'<a class="obj-count" href="#objection-{lst[0]["id"]}">{n} objection{"s" if n > 1 else ""} ↓</a>'
+
+    def target_label(key):
+        kind, _, ref = key.partition(":")
+        if kind == "premise":
+            return f'{by[ref]["label"]} {by[ref]["name"]}'
+        if kind == "claim":
+            return next(md(c["headline"]) for c in entry["claims"] if c["id"] == ref)
+        if kind == "choice":
+            return "Translation choice: " + next(md(c["title"]) for c in entry["choices"] if c["id"] == ref)
+        return esc(key)
     version = audit.lean_version
     status = (f'<li class="st st-ok">Every result checked by Lean {esc(version)}</li>' if audit.present
               else '<li class="st st-warn">Preview: not yet checked by Lean</li>')
@@ -223,7 +244,7 @@ def render_entry(entry, audit):
                         target=f"Premise {p['label']}: {p['name']}")
         return (f'<li class="premise" id="premise-{p["id"]}"><span class="plabel">{esc(p["label"])}</span>'
                 f'<div class="pbody"><p class="pname">{esc(p["name"])}</p><p class="ptext">{md(p["text"])}</p>'
-                f'<p class="pformal"><code>{esc(p["formal"])}</code></p>{lean}</div>'
+                f'<p class="pformal"><code>{esc(p["formal"])}</code></p>{lean}{obj_link("premise:" + p["id"])}</div>'
                 f'<a class="challenge" href="{ch}" title="Disagree with how this premise is stated or formalized?">Challenge</a></li>')
 
     main_p = [p for p in prem if p.get("group") != "alternative"]
@@ -252,7 +273,7 @@ def render_entry(entry, audit):
                 if c.get("lean_statement") else "")
         return (f'<article class="finding"><h3>{md(c["headline"])}</h3><p>{md(c["text"])}</p>'
                 f'<div class="finding-meta"><span class="meta-label">Premises used</span>{chips(c["uses"], prem)}</div>'
-                f'<div class="finding-flags">{verified}{classical}<span class="flag">Lean: {lean_link(entry, c["lean"])}</span></div>{stmt}</article>')
+                f'<div class="finding-flags">{verified}{classical}<span class="flag">Lean: {lean_link(entry, c["lean"])}</span>{obj_link("claim:" + c["id"])}</div>{stmt}</article>')
 
     major = [c for c in entry["claims"] if not c.get("minor")]
     minor = [c for c in entry["claims"] if c.get("minor")]
@@ -281,7 +302,7 @@ def render_entry(entry, audit):
 
     # translation choices
     choices = "".join(
-        f'<li><h3>{md(c["title"])}</h3><p>{md(c["text"])}</p>'
+        f'<li><h3>{md(c["title"])}</h3><p>{md(c["text"])}</p>{obj_link("choice:" + c["id"])}'
         f'<a class="challenge" href="{issue_link("challenge.yml", f"[{eid}] Challenge: {c["title"]}", entry=eid, target="Translation choice: " + c["title"])}">Challenge this choice</a></li>'
         for c in entry["choices"])
 
@@ -309,6 +330,19 @@ def render_entry(entry, audit):
     }
 
     entry["_lab_data"] = lab_data
+    add_obj = issue_link("challenge.yml", f"[{eid}] Objection: ", entry=eid, target="(premise, step, result or choice)")
+    if objs:
+        cards = "".join(
+            f'<article class="objection" id="objection-{esc(o["id"])}"><p class="obj-on">On {target_label(o["on"])}</p>'
+            f'<h3>{md(o["title"])}</h3><p>{md(o["text"])}</p><p class="obj-source">{md(o["source"])}</p></article>'
+            for o in objs)
+        objections_html = (f'<section class="wrap" id="objections"><h2>Objections</h2>'
+                           f'<p>Objections from the literature, each attached to the premise, result or translation choice it targets. '
+                           f'A strong objection can become a rival reading in the lab.</p><div class="objections">{cards}</div>'
+                           f'<p><a class="btn" href="{add_obj}">Add an objection</a></p></section>')
+    else:
+        objections_html = (f'<section class="wrap" id="objections"><h2>Objections</h2><p>None recorded yet. '
+                           f'<a href="{add_obj}">Add the first</a>.</p></section>')
     body = f"""
 <main class="entry">
 <header class="entry-head wrap">
@@ -316,7 +350,7 @@ def render_entry(entry, audit):
   <h1>{esc(entry["title"])}</h1>
   <p class="dek">{md(entry["dek"])}</p>
   <ul class="status">{status}</ul>
-  <nav class="toc" aria-label="On this page"><a href="#argument">Argument</a><a href="#steps">Step by step</a><a href="#lab">Lab</a><a href="#findings">Findings</a><a href="#models">Countermodels</a><a href="#choices">Translation choices</a><a href="#sources">Sources</a></nav>
+  <nav class="toc" aria-label="On this page"><a href="#argument">Argument</a><a href="#steps">Step by step</a><a href="#lab">Lab</a><a href="#findings">Findings</a><a href="#models">Countermodels</a><a href="#objections">Objections</a><a href="#choices">Translation choices</a><a href="#sources">Sources</a></nav>
 </header>
 
 <section class="predict wrap" id="predict">
@@ -368,6 +402,7 @@ def render_entry(entry, audit):
   <div class="models">{models}</div>
 </section>
 
+{objections_html}
 <section class="wrap" id="choices">
   <h2>Translation choices</h2>
   <p>Formalizing an argument means settling things the prose leaves open. These are the choices this formalization makes. If you think one is wrong, challenge it; a rival formalization can sit alongside this one.</p>
@@ -429,7 +464,7 @@ def render_home(entries, audit):
 <section class="wrap-wide" id="entries">
   <h2>The arguments</h2>
   <div class="cards">{"".join(cards)}</div>
-  <p class="planned"><strong>In preparation:</strong> the Russell–Myhill paradox · Gödel’s ontological argument · Grim’s Cantorian argument against omniscience · Curry’s paradox. <a href="contribute/">Propose an argument</a>.</p>
+  <p class="planned"><strong>In preparation:</strong> Myers’ paradox and Priest’s reply · Grim’s Cantorian argument against omniscience · Curry’s paradox · the Knower paradox · Gödel’s ontological argument. <a href="contribute/">Propose an argument</a>.</p>
 </section>
 
 <section class="wrap-wide" id="commit-teaser">
@@ -599,6 +634,11 @@ def main():
         tt = e.get("lab", {}).get("target_thesis")
         if tt and tt not in thesis_ids:
             errors.append(f"[{e['id']}] lab target_thesis {tt!r} is not in theses.json")
+        valid = ({f"premise:{q['id']}" for q in e["premises"]} | {f"claim:{c['id']}" for c in e["claims"]}
+                 | {f"choice:{c['id']}" for c in e["choices"]})
+        for o in e.get("objections", []):
+            if o["on"] not in valid:
+                errors.append(f"[{e['id']}] objection {o['id']} targets unknown {o['on']!r}")
         for pr in e.get("lab", {}).get("presets", []):
             bad = [x for x in pr["on"] if x not in {q["id"] for q in e["premises"]}]
             if bad:

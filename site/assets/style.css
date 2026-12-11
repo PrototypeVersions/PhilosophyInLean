@@ -279,3 +279,12 @@ details.plean pre { background: var(--paper-2); border-radius: 0.4rem; padding: 
 .commit-outs { margin: 0.25rem 0 0.75rem; padding-left: 1.1rem; font-size: 0.98rem; }
 @media (max-width: 760px) { .commit-grid { grid-template-columns: 1fr; } .commit-results { position: static; } }
 .commit-card p.meta-label { font-size: 0.72rem; margin: 0.6rem 0 0.2rem; }
+
+/* objections */
+.objections { display: grid; gap: 0.9rem; margin-bottom: 1rem; }
+.objection { background: #fff; border: 1px solid var(--rule); border-left: 3px solid var(--no); border-radius: 0 0.6rem 0.6rem 0; padding: 1rem 1.2rem; scroll-margin-top: 5rem; }
+.objection p { font-size: 1.02rem; }
+.obj-on { font-family: var(--sans); font-size: 0.76rem !important; text-transform: uppercase; letter-spacing: 0.06em; color: var(--no); margin-bottom: 0.3rem; }
+.obj-source { font-size: 0.92rem !important; color: var(--muted); margin: 0; }
+.obj-count { display: inline-block; font-family: var(--sans); font-size: 0.78rem; color: var(--no); text-decoration: none; margin-top: 0.4rem; }
+.obj-count:hover { text-decoration: underline; }

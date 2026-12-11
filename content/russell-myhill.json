@@ -1,0 +1,239 @@
+{
+  "id": "russell-myhill",
+  "order": 3,
+  "title": "The Russell–Myhill Paradox",
+  "kicker": "Logic · Philosophy of language · Propositions",
+  "dek": "If propositions are as finely individuated as the sentences that express them, there are too many of them.",
+  "card_finding": "Lean confirms the paradox is purely Cantorian: it never uses what the propositions say, needs comprehension only once, and uses no classical logic.",
+  "lean_file": "PhilosophyInLean/RussellMyhill.lean",
+  "prediction": {
+    "question": "For every collection of propositions, there is the proposition that everything in that collection is true. Could different collections always give different propositions?",
+    "options": [
+      {
+        "label": "Yes, different collections, different propositions",
+        "response": "That is what a fine-grained, structured view of propositions says, and it is exactly the premise Cantor’s theorem refutes. Below, Lean shows that it cannot hold together with unrestricted classes."
+      },
+      {
+        "label": "No, some collections must share one",
+        "response": "Then you already accept the coarse-grained way out. The page shows what it costs: propositions can no longer be individuated as finely as the sentences that express them."
+      },
+      {
+        "label": "Not sure",
+        "response": "Fair enough; Russell himself set this paradox aside in 1903. The argument below is short, and the lab shows the two ways out."
+      }
+    ]
+  },
+  "intro": [
+    "In Appendix B of *The Principles of Mathematics* (1903), Bertrand Russell described a paradox about propositions that he had found the year before. Unlike his famous paradox about classes, it cannot be blocked by the simple theory of types. John Myhill rediscovered it in 1958, when he found that it afflicted Alonzo Church’s logic of sense and denotation.",
+    "Take any class of propositions. There is a proposition that everything in that class is true. If propositions are individuated as finely as the sentences that express them, different classes give different propositions. That gives at least as many propositions as there are classes of propositions, which Cantor’s theorem says is impossible."
+  ],
+  "premises": [
+    {
+      "id": "fg",
+      "label": "P1",
+      "name": "Fine-grained propositions",
+      "thesis": "fine-grained-propositions",
+      "text": "Different classes of propositions yield different propositions of the form ‘everything in this class is true’.",
+      "formal": "∀C ∀D (∧C = ∧D → C = D)",
+      "lean": "PhilosophyInLean.RussellMyhill.FineGrained"
+    },
+    {
+      "id": "comp",
+      "label": "P2",
+      "name": "Comprehension",
+      "thesis": "propositional-comprehension",
+      "text": "Every condition on propositions determines a class of propositions.",
+      "formal": "∀φ ∃C ∀p (p ∈ C ↔ φ(p))",
+      "lean": "PhilosophyInLean.RussellMyhill.Comprehension"
+    },
+    {
+      "id": "dc",
+      "label": "P2′",
+      "name": "The diagonal class exists",
+      "group": "alternative",
+      "thesis": "diagonal-class",
+      "text": "There is a class of all propositions of the form ‘everything in C is true’ that are not themselves in C.",
+      "formal": "∃w ∀p (p ∈ w ↔ ∃C (p = ∧C ∧ p ∉ C))",
+      "lean": "PhilosophyInLean.RussellMyhill.DiagonalClass"
+    }
+  ],
+  "premise_note": "P2′ is the single instance of P2 that the argument actually uses.",
+  "conclusion": {
+    "text": "Contradiction: fine-grained propositions and unrestricted classes cannot both be had.",
+    "formal": "⊥"
+  },
+  "steps": [
+    {
+      "text": "Call a proposition *diagonal* if it says that everything in some class C is true, and it is not itself in C.",
+      "uses": []
+    },
+    {
+      "text": "The diagonal propositions form a class, *w*.",
+      "uses": [
+        "comp"
+      ]
+    },
+    {
+      "text": "So there is a proposition *r*: everything in *w* is true.",
+      "uses": []
+    },
+    {
+      "text": "Suppose *r* is in *w*. Then *r* says that everything in some class C is true, and *r* is not in C. Since *r* also says that everything in *w* is true, fine-grainedness makes C and *w* the same class. So *r* is not in *w*.",
+      "uses": [
+        "fg"
+      ]
+    },
+    {
+      "text": "So *r* is not in *w*. But *r* says that everything in *w* is true and is not in *w*, which is exactly what it takes to be diagonal. So *r* is in *w*. Contradiction.",
+      "uses": [],
+      "lean": "PhilosophyInLean.RussellMyhill.paradox"
+    }
+  ],
+  "lab": {
+    "question": "Can all the premises you leave switched on be true together?",
+    "default_on": [
+      "fg",
+      "comp"
+    ],
+    "target": null,
+    "entailing": [
+      "paradox",
+      "paradox_diag"
+    ],
+    "labels": {
+      "entailed": "No. These premises are inconsistent.",
+      "possible": "Yes. They can all be true together.",
+      "open": "Open. No proof or countermodel yet."
+    },
+    "presets": [
+      {
+        "id": "russell",
+        "label": "The paradox (Russell 1903)",
+        "on": [
+          "fg",
+          "comp"
+        ],
+        "note": "Fine-grained propositions and unrestricted classes: inconsistent."
+      },
+      {
+        "id": "coarse",
+        "label": "Coarse-grained propositions",
+        "on": [
+          "comp",
+          "dc"
+        ],
+        "note": "Keep every class, but let different classes yield the same proposition."
+      },
+      {
+        "id": "ramified",
+        "label": "Restrict the classes",
+        "on": [
+          "fg"
+        ],
+        "note": "Keep fine-grained propositions, but deny that every condition determines a class (Russell’s later, ramified approach)."
+      }
+    ]
+  },
+  "claims": [
+    {
+      "id": "paradox",
+      "lean": "PhilosophyInLean.RussellMyhill.paradox",
+      "headline": "Fine-grained propositions and unrestricted comprehension are inconsistent.",
+      "text": "Lean checks the full diagonal argument. The proof never uses what ‘everything in C is true’ means: any way of assigning distinct propositions to distinct classes would lead to the same contradiction. That is why the paradox is Cantor’s theorem in disguise.",
+      "uses": [
+        "fg",
+        "comp"
+      ],
+      "classical": false
+    },
+    {
+      "id": "paradox_diag",
+      "lean": "PhilosophyInLean.RussellMyhill.paradox_from_diagonal",
+      "headline": "Only one class is needed: the diagonal class.",
+      "text": "Comprehension is used exactly once, to form the diagonal class. A response therefore has to deny either fine-grainedness or the existence of that one class.",
+      "uses": [
+        "fg",
+        "dc"
+      ],
+      "classical": false
+    }
+  ],
+  "models": [
+    {
+      "id": "coarse",
+      "lean": "PhilosophyInLean.RussellMyhill.model_coarse",
+      "title": "Coarse-grained propositions",
+      "drops": "fg",
+      "text": "Take propositions to be truth values, as Lean’s own Prop is. Every condition determines a class, including the diagonal one. But fine-grainedness fails: ‘everything in the empty class is true’ and ‘everything in {True} is true’ are the same proposition. This is the price of the coarse-grained way out.",
+      "satisfies": [
+        "comp",
+        "dc"
+      ],
+      "violates": [
+        "fg"
+      ]
+    },
+    {
+      "id": "restricted",
+      "lean": "PhilosophyInLean.RussellMyhill.model_restricted",
+      "title": "Only some conditions determine classes",
+      "drops": "comp",
+      "text": "A toy model with a single class. Fine-grainedness holds, but comprehension fails and the diagonal class does not exist. Russell’s own later response restricted classes by means of the ramified theory of types; this model shows only the bare logical point.",
+      "satisfies": [
+        "fg"
+      ],
+      "violates": [
+        "comp",
+        "dc"
+      ]
+    }
+  ],
+  "choices": [
+    {
+      "id": "content",
+      "title": "What ‘everything in C is true’ means is left open",
+      "text": "The formalization represents this proposition by an arbitrary operation from classes to propositions. Lean accepts the proof anyway, which shows the argument depends only on the operation being injective."
+    },
+    {
+      "id": "classes",
+      "title": "Classes are conditions, with a separate existence predicate",
+      "text": "A class is a condition on propositions, together with a predicate saying which conditions really determine classes. This lets comprehension be stated as a premise that can be switched off, rather than built into Lean’s logic, where every condition would count."
+    },
+    {
+      "id": "identity",
+      "title": "Fine-grainedness is stated as injectivity",
+      "text": "‘Distinct classes, distinct propositions’ is rendered as: if two classes yield the same proposition, they are the same class. Structured-proposition views are usually motivated by finer criteria; this is the one consequence the paradox needs."
+    }
+  ],
+  "sources": [
+    {
+      "text": "Russell, B. (1903). *The Principles of Mathematics*. Cambridge University Press. Appendix B."
+    },
+    {
+      "text": "Myhill, J. (1958). “Problems Arising in the Formalization of Intensional Logic.” *Logique et Analyse* 1."
+    },
+    {
+      "text": "Klement, K. “Russell–Myhill Paradox.” *Internet Encyclopedia of Philosophy*.",
+      "url": "https://iep.utm.edu/par-rusm/"
+    }
+  ],
+  "review": {
+    "status": "pending"
+  },
+  "objections": [
+    {
+      "id": "coarse",
+      "on": "premise:fg",
+      "title": "Propositions are not that fine-grained",
+      "text": "If propositions are individuated by the possible worlds where they are true, or even more coarsely, different classes can yield the same proposition, and the paradox lapses. The cost is that propositions can no longer be the fine-grained objects of belief and meaning that motivated the structured view.",
+      "source": "See Klement, “Russell–Myhill Paradox,” *Internet Encyclopedia of Philosophy*, for the dialectic."
+    },
+    {
+      "id": "ramified",
+      "on": "premise:comp",
+      "title": "Not every condition determines a class",
+      "text": "The simple theory of types does not block this paradox. Some authors suggest it was what first led Russell beyond simple types to the ramified theory of *Principia Mathematica*, which restricts which conditions define classes.",
+      "source": "Klement, “Russell–Myhill Paradox,” *Internet Encyclopedia of Philosophy*."
+    }
+  ]
+}

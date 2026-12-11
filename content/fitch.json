@@ -351,10 +351,39 @@
     {
       "text": "Brogaard, B. and Salerno, J. “Fitch’s Paradox of Knowability.” *Stanford Encyclopedia of Philosophy*.",
       "url": "https://plato.stanford.edu/entries/fitch-paradox/"
+    },
+    {
+      "text": "Edgington, D. (1985). “The Paradox of Knowability.” *Mind* 94(376): 557–568."
+    },
+    {
+      "text": "Dummett, M. (2001). “Victor’s Error.” *Analysis* 61(1): 1–2."
     }
   ],
   "review": {
     "status": "pending"
   },
-  "premise_note": "Fitch’s argument uses P1–P4. P1′ is a weaker replacement for P1, in the spirit of Neil Tennant’s restriction of knowability to ‘Cartesian’ truths."
+  "premise_note": "Fitch’s argument uses P1–P4. P1′ is a weaker replacement for P1, in the spirit of Neil Tennant’s restriction of knowability to ‘Cartesian’ truths.",
+  "objections": [
+    {
+      "id": "restrict",
+      "on": "premise:kp",
+      "title": "Restrict knowability",
+      "text": "Knowability should never have been asserted of every truth. Tennant restricts it to ‘Cartesian’ truths, those whose being known is consistent; Dummett restricts it to basic statements. The restricted reading in the lab models Tennant’s version.",
+      "source": "Tennant (1997), *The Taming of the True*; Dummett, M. (2001), “Victor’s Error,” *Analysis* 61(1): 1–2."
+    },
+    {
+      "id": "actuality",
+      "on": "premise:kp",
+      "title": "Knowability concerns what is actually true",
+      "text": "Edgington argues that the anti-realist principle should say: if p, it is possible to know that *actually* p. Knowledge from a merely possible situation of what is actually the case avoids Fitch’s derivation. This reading is not yet formalized here; a rival formalization would be welcome.",
+      "source": "Edgington, D. (1985). “The Paradox of Knowability.” *Mind* 94(376): 557–568."
+    },
+    {
+      "id": "intuitionism",
+      "on": "claim:all_known",
+      "title": "The intuitionist’s way out",
+      "text": "An anti-realist who reasons intuitionistically is committed only to ‘no truth is unknown’, which is intuitionistically weaker than ‘every truth is known’. The audit on this page shows exactly where classical logic enters.",
+      "source": "Williamson, T. (1982). “Intuitionism Disproved?” *Analysis* 42(4): 203–207."
+    }
+  ]
 }
