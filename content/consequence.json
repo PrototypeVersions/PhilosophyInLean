@@ -15,7 +15,7 @@
     ]
   },
   "intro": [
-    "Peter van Inwagen’s Consequence Argument (1983) is the most influential argument that free will is incompatible with determinism. Its starting points are hard to deny: nobody has any choice about the remote past, or about the laws of nature. If determinism is true, our acts are consequences of those two things, so, the argument concludes, nobody has a choice about our acts either.",
+    "Peter van Inwagen’s Consequence Argument (1983) is one of the most influential arguments that free will is incompatible with determinism. Its starting points are hard to deny: nobody has any choice about the remote past, or about the laws of nature. If determinism is true, our acts are consequences of those two things, so, the argument concludes, nobody has a choice about our acts either.",
     "The formal version uses an operator N. ‘Np’ means: p is true, and nobody has, or ever had, any choice about whether p. Let P₀ describe the world in the remote past, L be the laws of nature, and P be any truth, such as ‘I did not raise my hand at noon’."
   ],
   "premises": [
