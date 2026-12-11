@@ -195,8 +195,8 @@ theorem split_choice : ChoiceAboutP splitSetup := by
   intro h
   obtain ⟨w, hw, hp⟩ := And.right h Act.act
   rcases (hw : w = W3.miracle ∨ w = W3.otherPast) with rfl | rfl
-  · exact absurd (hp : W3.miracle = W3.actual) (by decide)
-  · exact absurd (hp : W3.otherPast = W3.actual) (by decide)
+  · exact (by decide : ¬ (W3.miracle = W3.actual)) hp
+  · exact (by decide : ¬ (W3.otherPast = W3.actual)) hp
 
 /-- **Drop β.** Rule α, the fixed past, the fixed laws, determinism and closure all
 hold, yet the agent has a choice about `P`. So β fails here, and so does the joint
