@@ -1,0 +1,73 @@
+name: Check proofs and publish site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Lean (elan)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Lean build
+        uses: actions/cache@v4
+        with:
+          path: .lake
+          key: lake-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-${{ hashFiles('PhilosophyInLean/**/*.lean', 'PhilosophyInLean.lean') }}
+          restore-keys: lake-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}-
+
+      - name: Check every proof
+        run: lake build
+
+      - name: Refuse unfinished proofs
+        run: |
+          if grep -rnwE 'sorry|admit' PhilosophyInLean PhilosophyInLean.lean; then
+            echo "::error::Unfinished proof (sorry/admit) found"; exit 1
+          fi
+
+      - name: Export the audit (what Lean reports about each theorem)
+        run: lake env lean scripts/ExportAudit.lean
+
+      - name: Keep the audit as an artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit
+          path: site/data/audit.json
+          if-no-files-found: ignore
+
+      - name: Build site (fails if any page disagrees with Lean)
+        run: python3 scripts/build_site.py --strict
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

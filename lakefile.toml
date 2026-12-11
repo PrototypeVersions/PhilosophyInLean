@@ -1,0 +1,6 @@
+name = "PhilosophyInLean"
+version = "0.1.0"
+defaultTargets = ["PhilosophyInLean"]
+
+[[lean_lib]]
+name = "PhilosophyInLean"
